@@ -103,7 +103,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
   font-weight: 700;
-  color: #a3e635;
+  color: #ff5500;
   background: rgba(163, 230, 53, 0.15);
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
@@ -144,7 +144,7 @@
 }
 
 .hud-lang-dropdown {
-  background: #0d1017;
+  background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 6px;
   color: #cbd5e1;
@@ -156,7 +156,7 @@
 }
 
 .hud-lang-dropdown:focus {
-  border-color: #a3e635;
+  border-color: #ff5500;
 }
 
 .hud-invite-btn {
@@ -164,10 +164,10 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.4rem 0.85rem;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(255, 133, 51, 0.1);
+  border: 1px solid rgba(255, 133, 51, 0.35);
   border-radius: 6px;
-  color: #38bdf8;
+  color: #ff8533;
   font-family: 'Chakra Petch', sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -176,8 +176,8 @@
 }
 
 .hud-invite-btn:hover:not(:disabled) {
-  background: #38bdf8;
-  color: #080a0f;
+  background: #ff8533;
+  color: #08080a;
 }
 
 .hud-invite-btn:disabled {
@@ -262,7 +262,7 @@
   border-radius: 50%;
 }
 .dot.red { background: #f43f5e; }
-.dot.yellow { background: #f59e0b; }
+.dot.yellow { background: #ff6b1a; }
 .dot.green { background: #10b981; }
 
 .editor-file-pill {
@@ -284,10 +284,10 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0.85rem;
-  background: rgba(56, 189, 248, 0.1);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(255, 133, 51, 0.1);
+  border: 1px solid rgba(255, 133, 51, 0.35);
   border-radius: 5px;
-  color: #38bdf8;
+  color: #ff8533;
   font-family: 'Chakra Petch', sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -296,8 +296,8 @@
 }
 
 .btn-editor-run:hover:not(:disabled) {
-  background: #38bdf8;
-  color: #080a0f;
+  background: #ff8533;
+  color: #08080a;
 }
 
 .btn-editor-submit {
@@ -305,10 +305,10 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.35rem 0.95rem;
-  background: #a3e635;
-  border: 1px solid #bef264;
+  background: #ff5500;
+  border: 1px solid #ff6b1a;
   border-radius: 5px;
-  color: #080a0f;
+  color: #08080a;
   font-family: 'Chakra Petch', sans-serif;
   font-size: 0.75rem;
   font-weight: 800;
@@ -318,7 +318,7 @@
 }
 
 .btn-editor-submit:hover:not(:disabled) {
-  background: #bef264;
+  background: #ff6b1a;
   transform: translateY(-1px);
 }
 
@@ -383,7 +383,7 @@
 .combat-mode-pill {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
-  color: #a3e635;
+  color: #ff5500;
   font-weight: 600;
 }
 
@@ -406,11 +406,11 @@
   height: 28px;
   border-radius: 4px;
   background: #161c2b;
-  border: 1px solid #a3e635;
+  border: 1px solid #ff5500;
 }
 
 .combatant-avatar.opponent {
-  border-color: #38bdf8;
+  border-color: #ff8533;
 }
 
 .combatant-name {
@@ -445,8 +445,8 @@
   height: 100%;
   transition: width 0.4s ease;
 }
-.hp-safe { background: #a3e635; box-shadow: 0 0 8px #a3e635; }
-.hp-warn { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+.hp-safe { background: #ff5500; box-shadow: 0 0 8px #ff5500; }
+.hp-warn { background: #ff6b1a; box-shadow: 0 0 8px #ff6b1a; }
 .hp-crit { background: #f43f5e; box-shadow: 0 0 8px #f43f5e; animation: pulse-beacon 1s infinite; }
 
 /* --------------------------------------------------------------------------
@@ -489,7 +489,7 @@
 
 .telemetry-tab-btn.active {
   color: #ffffff;
-  border-bottom-color: #a3e635;
+  border-bottom-color: #ff5500;
   background: rgba(255, 255, 255, 0.03);
 }
 
@@ -512,9 +512,9 @@
   border-left: 2px solid #64748b;
 }
 
-.combat-log-entry.info { border-left-color: #38bdf8; color: #cbd5e1; }
-.combat-log-entry.success { border-left-color: #a3e635; color: #bef264; font-weight: 600; }
-.combat-log-entry.warning { border-left-color: #f59e0b; color: #fde047; }
+.combat-log-entry.info { border-left-color: #ff8533; color: #cbd5e1; }
+.combat-log-entry.success { border-left-color: #ff5500; color: #ff6b1a; font-weight: 600; }
+.combat-log-entry.warning { border-left-color: #ff6b1a; color: #fde047; }
 .combat-log-entry.danger { border-left-color: #f43f5e; color: #fda4af; }
 
 .log-time {
@@ -547,7 +547,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
   background: rgba(163, 230, 53, 0.1);
-  color: #a3e635;
+  color: #ff5500;
   padding: 0.15rem 0.45rem;
   border-radius: 3px;
 }
@@ -664,7 +664,7 @@
 
 .modal-problem-row.selected {
   background: rgba(163, 230, 53, 0.1);
-  border-color: #a3e635;
+  border-color: #ff5500;
 }
 
 .problem-row-title {
@@ -685,7 +685,7 @@
   background: rgba(163, 230, 53, 0.1);
   border: 1px solid rgba(163, 230, 53, 0.3);
   border-radius: 4px;
-  color: #a3e635;
+  color: #ff5500;
   font-family: 'Chakra Petch', sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -704,7 +704,7 @@
 }
 
 .input-cyber-search:focus {
-  border-color: #a3e635;
+  border-color: #ff5500;
 }
 
 .github-target-preview {

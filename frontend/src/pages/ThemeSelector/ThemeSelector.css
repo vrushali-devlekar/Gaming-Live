@@ -15,7 +15,7 @@
 }
 
 .sector-card-tactical {
-  background: #0d1017;
+  background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   overflow: hidden;
@@ -29,7 +29,7 @@
 }
 
 .sector-card-tactical.active-sector-card {
-  border-color: #a3e635;
+  border-color: #ff5500;
   box-shadow: 0 0 25px rgba(163, 230, 53, 0.15);
 }
 
@@ -41,8 +41,8 @@
 }
 
 .enter-missions-btn:hover {
-  background: #a3e635;
-  color: #080a0f !important;
+  background: #ff5500;
+  color: #08080a !important;
 }
 
 .micro-progress-track {
@@ -55,6 +55,6 @@
 
 .micro-progress-fill {
   height: 100%;
-  background: #a3e635;
-  box-shadow: 0 0 8px #a3e635;
+  background: #ff5500;
+  box-shadow: 0 0 8px #ff5500;
 }

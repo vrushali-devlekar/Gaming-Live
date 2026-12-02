@@ -78,8 +78,8 @@ export default function IsometricCubeCanvas() {
         width / 2, height / 2, 10,
         width / 2, height / 2, 170
       );
-      grad.addColorStop(0, 'rgba(190, 242, 100, 0.15)');
-      grad.addColorStop(0.5, 'rgba(190, 242, 100, 0.03)');
+      grad.addColorStop(0, 'rgba(245, 158, 11, 0.18)');
+      grad.addColorStop(0.5, 'rgba(217, 119, 6, 0.05)');
       grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -92,15 +92,15 @@ export default function IsometricCubeCanvas() {
       ctx.rotate(0.32);
       ctx.beginPath();
       ctx.ellipse(0, 35, 125, 32, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(190, 242, 100, 0.45)';
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
       ctx.lineWidth = 1.5;
-      ctx.shadowColor = '#bef264';
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#f59e0b';
+      ctx.shadowBlur = 12;
       ctx.stroke();
 
       ctx.beginPath();
       ctx.ellipse(0, 45, 155, 40, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(190, 242, 100, 0.2)';
+      ctx.strokeStyle = 'rgba(253, 230, 138, 0.2)';
       ctx.lineWidth = 1;
       ctx.shadowBlur = 4;
       ctx.stroke();
@@ -139,10 +139,10 @@ export default function IsometricCubeCanvas() {
         ctx.beginPath();
         ctx.moveTo(p1.x, p1.y);
         ctx.lineTo(p2.x, p2.y);
-        ctx.strokeStyle = 'rgba(240, 245, 250, 0.85)';
-        ctx.lineWidth = 1.6;
-        ctx.shadowColor = 'rgba(255, 255, 255, 0.4)';
-        ctx.shadowBlur = 6;
+        ctx.strokeStyle = 'rgba(253, 230, 138, 0.78)';
+        ctx.lineWidth = 1.4;
+        ctx.shadowColor = 'rgba(245, 158, 11, 0.45)';
+        ctx.shadowBlur = 8;
         ctx.stroke();
       });
 
@@ -150,9 +150,9 @@ export default function IsometricCubeCanvas() {
       projected.forEach(p => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#bef264';
-        ctx.shadowColor = '#bef264';
-        ctx.shadowBlur = 8;
+        ctx.fillStyle = '#f59e0b';
+        ctx.shadowColor = '#f59e0b';
+        ctx.shadowBlur = 10;
         ctx.fill();
       });
 

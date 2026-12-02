@@ -34,7 +34,7 @@ export const MAP_MISSIONS = {
         levelId: 1,
         title: 'LEVEL 1: RECONNAISSANCE',
         desc: 'Arrays & String Manipulation Protocols',
-        badgeColor: '#00F5D4',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: 'contains-duplicate', name: 'Contains Duplicate', category: 'Arrays', difficulty: 'Easy', solved: true },
           { id: 'valid-palindrome', name: 'Valid Palindrome', category: 'Strings', difficulty: 'Easy', solved: true }
@@ -44,7 +44,7 @@ export const MAP_MISSIONS = {
         levelId: 2,
         title: 'LEVEL 2: INFILTRATION',
         desc: 'HashMaps, Recursion & Two-Pointers',
-        badgeColor: '#F59E0B',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: '3sum', name: '3Sum', category: 'Two Pointers', difficulty: 'Medium', solved: true },
           { id: 'container-water', name: 'Container With Most Water', category: 'Two Pointers', difficulty: 'Medium', solved: true }
@@ -71,7 +71,7 @@ export const MAP_MISSIONS = {
         levelId: 1,
         title: 'LEVEL 1: RECONNAISSANCE',
         desc: 'Greedy & Sorting Algorithms',
-        badgeColor: '#00F5D4',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: 'binary-search', name: 'Binary Search', category: 'Binary Search', difficulty: 'Easy', solved: true },
           { id: 'climbing-stairs', name: 'Climbing Stairs', category: 'Dynamic Programming', difficulty: 'Easy', solved: true }
@@ -81,7 +81,7 @@ export const MAP_MISSIONS = {
         levelId: 2,
         title: 'LEVEL 2: INFILTRATION',
         desc: 'Two Pointers & Binary Search Trees',
-        badgeColor: '#F59E0B',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: 'search-rotated-array', name: 'Search in Rotated Sorted Array', category: 'Binary Search', difficulty: 'Medium', solved: true },
           { id: 'validate-bst', name: 'Validate Binary Search Tree', category: 'Trees', difficulty: 'Medium', solved: false }
@@ -108,7 +108,7 @@ export const MAP_MISSIONS = {
         levelId: 1,
         title: 'LEVEL 1: RECONNAISSANCE',
         desc: 'Trees & Bit Manipulation',
-        badgeColor: '#00F5D4',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: 'single-number', name: 'Single Number', category: 'Bit Manipulation', difficulty: 'Easy', solved: true },
           { id: 'invert-binary-tree', name: 'Invert Binary Tree', category: 'Trees', difficulty: 'Easy', solved: true }
@@ -118,7 +118,7 @@ export const MAP_MISSIONS = {
         levelId: 2,
         title: 'LEVEL 2: INFILTRATION',
         desc: 'Heaps & Concurrency Traversals',
-        badgeColor: '#F59E0B',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: 'number-of-islands', name: 'Number of Islands', category: 'BFS / DFS', difficulty: 'Medium', solved: true },
           { id: 'course-schedule', name: 'Course Schedule', category: 'Graph', difficulty: 'Medium', solved: true }
@@ -145,7 +145,7 @@ export const MAP_MISSIONS = {
         levelId: 1,
         title: 'LEVEL 1: RECONNAISSANCE',
         desc: 'String Reversals & Array Scans',
-        badgeColor: '#00F5D4',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: 'reverse-string', name: 'Reverse String', category: 'Strings', difficulty: 'Easy', solved: true },
           { id: 'fizz-buzz', name: 'Fizz Buzz', category: 'Arrays', difficulty: 'Easy', solved: true }
@@ -155,7 +155,7 @@ export const MAP_MISSIONS = {
         levelId: 2,
         title: 'LEVEL 2: INFILTRATION',
         desc: 'Dynamic Programming & Sliding Windows',
-        badgeColor: '#F59E0B',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: 'longest-substring', name: 'Longest Substring Without Repeating Characters', category: 'Sliding Window', difficulty: 'Medium', solved: false },
           { id: 'top-k-frequent', name: 'Top K Frequent Elements', category: 'Heap', difficulty: 'Medium', solved: false }
@@ -182,7 +182,7 @@ export const MAP_MISSIONS = {
         levelId: 1,
         title: 'LEVEL 1: RECONNAISSANCE',
         desc: 'Array Hashing & Subsets',
-        badgeColor: '#00F5D4',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: 'two-sum', name: 'Two Sum', category: 'Arrays & Hashing', difficulty: 'Easy', solved: true },
           { id: 'valid-anagram', name: 'Valid Anagram', category: 'Strings', difficulty: 'Easy', solved: true }
@@ -192,7 +192,7 @@ export const MAP_MISSIONS = {
         levelId: 2,
         title: 'LEVEL 2: INFILTRATION',
         desc: 'HashMaps, Dynamic Programming, Trees',
-        badgeColor: '#F59E0B',
+        badgeColor: '#ff6b1a',
         problems: [
           { id: 'group-anagrams', name: 'Group Anagrams', category: 'HashMaps', difficulty: 'Medium', solved: true },
           { id: 'coin-change', name: 'Coin Change', category: 'Dynamic Programming', difficulty: 'Medium', solved: true }
@@ -320,7 +320,7 @@ export default function ThemeSelector() {
             <span>SYNC STATUS: 100%</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <HardDrive size={13} className="text-[#F59E0B]" />
+            <HardDrive size={13} className="text-[#ff6b1a]" />
             <span>TOTAL SECTORS: {THEMES.length}</span>
           </div>
         </div>
@@ -378,7 +378,7 @@ export default function ThemeSelector() {
                   onClick={() => handleMapCardClick(theme)}
                   className={`sector-card-item clip-tactical-card relative cursor-pointer ${
                     isSelectedPreview 
-                      ? 'border-[#F59E0B] shadow-[0_0_20px_rgba(245,158,11,0.25)]' 
+                      ? 'border-[#ff6b1a] shadow-[0_0_20px_rgba(255, 107, 26,0.25)]' 
                       : 'border-white/10 hover:border-[#06B6D4]'
                   }`}
                 >
@@ -391,7 +391,7 @@ export default function ThemeSelector() {
                   )}
 
                   {/* Sector Identifier Badge */}
-                  <div className="absolute top-2.5 right-2.5 z-20 bg-black/90 text-[9px] font-mono text-[#F59E0B] font-bold px-2 py-0.5 border border-[#F59E0B]/30 clip-tactical-badge">
+                  <div className="absolute top-2.5 right-2.5 z-20 bg-black/90 text-[9px] font-mono text-[#ff6b1a] font-bold px-2 py-0.5 border border-[#ff6b1a]/30 clip-tactical-badge">
                     {theme.code || 'SEC//01'}
                   </div>
 
@@ -422,7 +422,7 @@ export default function ThemeSelector() {
                     <div className="flex flex-col gap-1">
                       <div className="flex items-center justify-between font-mono text-[9px]">
                         <span className="text-gray-400">PROTOCOLS SECURED</span>
-                        <span className="text-[#F59E0B] font-bold">{mapInfo.solvedMissions}/{mapInfo.totalMissions} ({cardProgressPct}%)</span>
+                        <span className="text-[#ff6b1a] font-bold">{mapInfo.solvedMissions}/{mapInfo.totalMissions} ({cardProgressPct}%)</span>
                       </div>
                       <div className="micro-progress-track">
                         <div 
@@ -453,7 +453,7 @@ export default function ThemeSelector() {
               <span>COMPILER ARENA MATRIX // OPERATIONAL</span>
             </div>
             <div>
-              <span className="text-[#F59E0B]">DEPLOYMENT STATUS: READY</span>
+              <span className="text-[#ff6b1a]">DEPLOYMENT STATUS: READY</span>
             </div>
           </div>
         </section>
@@ -461,12 +461,12 @@ export default function ThemeSelector() {
         {/* ================= RIGHT SECTION (3 COLS): SECTOR TELEMETRY & INTEL ================= */}
         <section className="lg:col-span-3 flex flex-col justify-between">
           <div className="glass-panel-graphite p-5 h-full flex flex-col justify-between clip-tactical-card relative">
-            <div className="absolute top-0 left-6 w-12 h-[2px] bg-[#F59E0B]"></div>
+            <div className="absolute top-0 left-6 w-12 h-[2px] bg-[#ff6b1a]"></div>
             
             {/* Top Dossier Header */}
             <div>
               <div className="flex items-center gap-2 mb-4 border-b border-white/10 pb-3">
-                <Layers className="text-[#F59E0B] w-5 h-5" />
+                <Layers className="text-[#ff6b1a] w-5 h-5" />
                 <h2 className="font-header text-base tracking-[0.15em] text-white font-bold">SECTOR TELEMETRY & INTEL</h2>
               </div>
 
@@ -482,7 +482,7 @@ export default function ThemeSelector() {
                 </div>
 
                 <div className="absolute bottom-2.5 left-4">
-                  <span className="block font-mono text-[8px] text-[#F59E0B] font-bold tracking-widest">{previewTheme.code} // SECTOR PREVIEW</span>
+                  <span className="block font-mono text-[8px] text-[#ff6b1a] font-bold tracking-widest">{previewTheme.code} // SECTOR PREVIEW</span>
                   <h3 className="font-header text-lg text-white font-extrabold tracking-wider">{previewTheme.name}</h3>
                 </div>
               </div>
@@ -513,7 +513,7 @@ export default function ThemeSelector() {
                 </div>
                 <div className="flex justify-between border-b border-white/5 pb-1.5">
                   <span className="text-gray-400">TOTAL MISSIONS</span>
-                  <span className="font-semibold text-[#F59E0B]">{currentMapData.totalMissions} MISSIONS</span>
+                  <span className="font-semibold text-[#ff6b1a]">{currentMapData.totalMissions} MISSIONS</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-400">PROGRESS RATIO</span>
@@ -543,7 +543,7 @@ export default function ThemeSelector() {
                       setSoundEnabled(e.target.checked);
                       playBeep(450, 0.05, 'sine');
                     }}
-                    className="accent-[#F59E0B] rounded border-gray-700 bg-black w-3.5 h-3.5"
+                    className="accent-[#ff6b1a] rounded border-gray-700 bg-black w-3.5 h-3.5"
                   />
                   <span className="font-mono text-[9px] text-gray-400">AUDIO FEEDBACK SYNTHESIS</span>
                 </label>
@@ -556,7 +556,7 @@ export default function ThemeSelector() {
                       setGridOverlay(e.target.checked);
                       playBeep(450, 0.05, 'sine');
                     }}
-                    className="accent-[#F59E0B] rounded border-gray-700 bg-black w-3.5 h-3.5"
+                    className="accent-[#ff6b1a] rounded border-gray-700 bg-black w-3.5 h-3.5"
                   />
                   <span className="font-mono text-[9px] text-gray-400">HUD SCANLINE GRAPHICS</span>
                 </label>
@@ -602,7 +602,7 @@ export default function ThemeSelector() {
               
               <div>
                 <h3 className="font-header text-xl text-white tracking-widest mb-1 font-bold">SYNCING SECTOR PROTOCOLS</h3>
-                <span className="font-mono text-[9px] text-[#F59E0B] tracking-[0.2em] font-bold">TACTICAL ENVIRONMENT RELOAD ACTIVE</span>
+                <span className="font-mono text-[9px] text-[#ff6b1a] tracking-[0.2em] font-bold">TACTICAL ENVIRONMENT RELOAD ACTIVE</span>
               </div>
 
               {/* Terminal Logs */}

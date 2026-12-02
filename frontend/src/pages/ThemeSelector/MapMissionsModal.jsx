@@ -21,7 +21,7 @@ export default function MapMissionsModal({ isOpen, onClose, theme, mapData, onDe
         <div className="missions-modal-header">
           <div className="modal-title-box">
             <div className="modal-subtitle-badge">
-              <Crosshair size={13} className="text-[#00ffcc]" />
+              <Crosshair size={13} className="text-[#ff6b1a]" />
               <span>TACTICAL MISSION DOSSIER</span>
             </div>
             <h2 className="modal-main-title">
@@ -38,7 +38,7 @@ export default function MapMissionsModal({ isOpen, onClose, theme, mapData, onDe
           <div className="flex items-center gap-2">
             <Award size={14} className="text-[#facc15]" />
             <span className="text-gray-300">
-              MISSION PROGRESS: <strong className="text-[#00ffcc]">{solved} / {total} COMPLETED</strong> ({percentage}%)
+              MISSION PROGRESS: <strong className="text-[#ff6b1a]">{solved} / {total} COMPLETED</strong> ({percentage}%)
             </span>
           </div>
 
@@ -60,12 +60,12 @@ export default function MapMissionsModal({ isOpen, onClose, theme, mapData, onDe
               {/* Level Tier Header */}
               <div 
                 className="tier-header"
-                style={{ borderLeftColor: level.badgeColor || '#00ffcc' }}
+                style={{ borderLeftColor: level.badgeColor || '#ff6b1a' }}
               >
                 <div className="tier-title-group">
                   <span 
                     className="tier-badge"
-                    style={{ backgroundColor: level.badgeColor || '#00ffcc' }}
+                    style={{ backgroundColor: level.badgeColor || '#ff6b1a' }}
                   >
                     {level.title}
                   </span>
@@ -115,7 +115,7 @@ export default function MapMissionsModal({ isOpen, onClose, theme, mapData, onDe
                       onClick={() => onDeploy(problem.id, theme.id)}
                       className="deploy-code-btn"
                     >
-                      <Zap size={13} className="fill-[#00ffcc]" />
+                      <Zap size={13} className="fill-[#ff6b1a]" />
                       <span>DEPLOY CODE</span>
                       <ChevronRight size={13} />
                     </button>

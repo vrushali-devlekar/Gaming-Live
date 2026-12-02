@@ -52,7 +52,7 @@ export default function JoinMatchModal({ isOpen, onClose }) {
         {/* Header */}
         <div className="join-modal-header">
           <div className="join-modal-title">
-            <Radio size={20} className="text-[#00ffcc] animate-pulse" />
+            <Radio size={20} className="text-[#ff6b1a] animate-pulse" />
             <span>PASTE MATCH COORDINATES</span>
           </div>
           <button onClick={onClose} className="join-modal-close-btn">
@@ -86,7 +86,7 @@ export default function JoinMatchModal({ isOpen, onClose }) {
           </div>
 
           <div className="text-[10px] font-mono text-gray-400 mb-5 leading-relaxed bg-black/40 p-3 rounded border border-white/10">
-            <span className="text-[#00ffcc] font-bold block mb-1">TACTICAL INSTRUCTION:</span>
+            <span className="text-[#ff6b1a] font-bold block mb-1">TACTICAL INSTRUCTION:</span>
             Pasting a valid battle URL or Room Code will instantly pair your client to the host's match room and deploy your compiler.
           </div>
 

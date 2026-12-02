@@ -76,7 +76,7 @@ export default function VictoryModal({
 
           {/* Memory Efficiency */}
           <div className="stat-card p-3 bg-black/50 border border-slate-800 clip-steel-sm flex flex-col items-center">
-            <Cpu size={18} className="text-[#00ffcc] mb-1" />
+            <Cpu size={18} className="text-[#ff6b1a] mb-1" />
             <span className="text-[9px] font-mono text-gray-500 uppercase">MEMORY USAGE</span>
             <span className="font-military text-sm text-white font-bold tracking-wide mt-0.5">{stats.memoryUsed}</span>
           </div>
@@ -101,16 +101,16 @@ export default function VictoryModal({
         <div className="w-full bg-black/40 border border-slate-800 p-4 clip-steel-sm mb-6 flex flex-col gap-2">
           <div className="flex justify-between items-center text-xs font-mono">
             <span className="text-gray-300 font-bold flex items-center gap-1.5 font-military">
-              <ShieldCheck size={14} className="text-[#00ffcc]" />
+              <ShieldCheck size={14} className="text-[#ff6b1a]" />
               LEVEL 42 (COMMANDER)
             </span>
-            <span className="text-[#00ffcc] font-bold">+{stats.expEarned} EXP</span>
+            <span className="text-[#ff6b1a] font-bold">+{stats.expEarned} EXP</span>
           </div>
 
           {/* EXP Bar */}
           <div className="w-full h-3 bg-black border border-slate-800 rounded-sm overflow-hidden p-0.5">
             <div 
-              className="h-full bg-gradient-to-r from-cyan-500 to-[#00ffcc] transition-all duration-1000 ease-out shadow-[0_0_10px_#00ffcc]"
+              className="h-full bg-gradient-to-r from-cyan-500 to-[#ff6b1a] transition-all duration-1000 ease-out shadow-[0_0_10px_#ff6b1a]"
               style={{ width: `${expProgress}%` }}
             />
           </div>

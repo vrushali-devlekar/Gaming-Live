@@ -33,7 +33,7 @@
 }
 
 .stat-card {
-  background: #0d1017;
+  background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   padding: 1rem 1.25rem;
@@ -57,9 +57,9 @@
   justify-content: center;
 }
 
-.stat-icon-box.lime { background: rgba(163, 230, 53, 0.1); border: 1px solid rgba(163, 230, 53, 0.3); color: #a3e635; }
-.stat-icon-box.cyan { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: #38bdf8; }
-.stat-icon-box.amber { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: #f59e0b; }
+.stat-icon-box.lime { background: rgba(163, 230, 53, 0.1); border: 1px solid rgba(163, 230, 53, 0.3); color: #ff5500; }
+.stat-icon-box.cyan { background: rgba(255, 133, 51, 0.1); border: 1px solid rgba(255, 133, 51, 0.3); color: #ff8533; }
+.stat-icon-box.amber { background: rgba(255, 107, 26, 0.1); border: 1px solid rgba(255, 107, 26, 0.3); color: #ff6b1a; }
 
 .stat-meta {
   display: flex;
@@ -98,7 +98,7 @@
 }
 
 .cyber-panel {
-  background: #0d1017;
+  background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   transition: border-color 0.2s ease;
@@ -126,7 +126,7 @@
 .panel-badge-green {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
-  color: #a3e635;
+  color: #ff5500;
   background: rgba(163, 230, 53, 0.1);
   padding: 0.15rem 0.45rem;
   border-radius: 3px;
@@ -170,7 +170,7 @@
   font-family: 'Chakra Petch', sans-serif;
   font-size: 0.75rem;
   font-weight: 800;
-  color: #38bdf8;
+  color: #ff8533;
 }
 
 .challenger-name {
@@ -189,10 +189,10 @@
 
 .btn-challenge-chip {
   padding: 0.25rem 0.6rem;
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: rgba(255, 107, 26, 0.1);
+  border: 1px solid rgba(255, 107, 26, 0.3);
   border-radius: 4px;
-  color: #f59e0b;
+  color: #ff6b1a;
   font-family: 'Chakra Petch', sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
@@ -201,13 +201,13 @@
 }
 
 .btn-challenge-chip:hover {
-  background: #f59e0b;
-  color: #080a0f;
+  background: #ff6b1a;
+  color: #08080a;
 }
 
 /* Center Column */
 .operational-hero-banner {
-  background: radial-gradient(ellipse 90% 80% at 85% 15%, rgba(163, 230, 53, 0.08), transparent 70%), #0d1017;
+  background: radial-gradient(ellipse 90% 80% at 85% 15%, rgba(163, 230, 53, 0.08), transparent 70%), #121215;
   border-color: rgba(163, 230, 53, 0.25);
 }
 
@@ -254,7 +254,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #a3e635;
+  color: #ff5500;
 }
 
 .btn-mission-battle {
@@ -265,7 +265,7 @@
   background: rgba(163, 230, 53, 0.1);
   border: 1px solid rgba(163, 230, 53, 0.3);
   border-radius: 4px;
-  color: #a3e635;
+  color: #ff5500;
   font-family: 'Chakra Petch', sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -274,8 +274,8 @@
 }
 
 .btn-mission-battle:hover {
-  background: #a3e635;
-  color: #080a0f;
+  background: #ff5500;
+  color: #08080a;
 }
 
 /* Right Column */
@@ -308,7 +308,7 @@
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
 }
-.match-result-pill.victory { background: rgba(163, 230, 53, 0.15); color: #a3e635; }
+.match-result-pill.victory { background: rgba(163, 230, 53, 0.15); color: #ff5500; }
 .match-result-pill.defeat { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
 
 /* Audio Strip */
@@ -327,7 +327,7 @@
 .eq-bar {
   width: 2px;
   height: 100%;
-  background: #a3e635;
+  background: #ff5500;
   border-radius: 1px;
 }
 

@@ -9,8 +9,8 @@ export default function ProtectedRoute({ children }) {
   if (isLoading) {
     return (
       <div className="w-full h-screen bg-[#0b0e14] flex flex-col items-center justify-center text-center p-6">
-        <RefreshCw className="animate-spin text-[#00ffcc] w-10 h-10 mb-4" />
-        <span className="font-military text-sm text-[#00ffcc] tracking-widest font-bold animate-pulse">
+        <RefreshCw className="animate-spin text-[#ff6b1a] w-10 h-10 mb-4" />
+        <span className="font-military text-sm text-[#ff6b1a] tracking-widest font-bold animate-pulse">
           VERIFYING TACTICAL AUTHENTICATION CREDENTIALS...
         </span>
       </div>

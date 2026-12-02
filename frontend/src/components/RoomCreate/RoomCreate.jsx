@@ -53,16 +53,16 @@ export default function RoomCreate({
     <div className="room-create-overlay fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
       
       {/* Modal Container */}
-      <div className="room-create-card w-full max-w-2xl bg-[#0b0e14] border-2 border-[#00ffcc] p-6 sm:p-8 clip-steel-widget relative shadow-[0_0_50px_rgba(0,255,204,0.25)] flex flex-col gap-6 overflow-hidden">
+      <div className="room-create-card w-full max-w-2xl bg-[#0b0e14] border-2 border-[#ff6b1a] p-6 sm:p-8 clip-steel-widget relative shadow-[0_0_50px_rgba(255, 107, 26,0.25)] flex flex-col gap-6 overflow-hidden">
         
         {/* Top Metallic Accent Bar */}
-        <div className="absolute top-0 right-14 w-20 h-[3px] bg-[#00ffcc]" />
+        <div className="absolute top-0 right-14 w-20 h-[3px] bg-[#ff6b1a]" />
 
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-[#2d3142]/60 pb-3">
           <div className="flex items-center gap-2.5">
-            <Shield className="text-[#00ffcc] w-5 h-5" />
-            <h2 className="font-military text-xl text-[#00ffcc] tracking-widest font-black">
+            <Shield className="text-[#ff6b1a] w-5 h-5" />
+            <h2 className="font-military text-xl text-[#ff6b1a] tracking-widest font-black">
               CREATE TACTICAL ROOM
             </h2>
           </div>
@@ -95,18 +95,18 @@ export default function RoomCreate({
                   onClick={() => setSelectedMode('1v1')}
                   className={`p-3 border clip-steel-sm cursor-pointer flex items-center justify-between transition-all ${
                     selectedMode === '1v1' 
-                      ? 'border-[#00ffcc] bg-[#00ffcc]/10 text-white' 
+                      ? 'border-[#ff6b1a] bg-[#ff6b1a]/10 text-white' 
                       : 'border-slate-800 bg-black/40 text-gray-400 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <User size={16} className={selectedMode === '1v1' ? 'text-[#00ffcc]' : 'text-gray-500'} />
+                    <User size={16} className={selectedMode === '1v1' ? 'text-[#ff6b1a]' : 'text-gray-500'} />
                     <div>
                       <span className="font-military text-xs font-bold block">1V1 SOLO DUEL</span>
                       <span className="text-[9px] font-mono text-gray-500 block">Direct 1-on-1 head-to-head algorithm combat</span>
                     </div>
                   </div>
-                  {selectedMode === '1v1' && <Check size={16} className="text-[#00ffcc]" />}
+                  {selectedMode === '1v1' && <Check size={16} className="text-[#ff6b1a]" />}
                 </div>
 
                 {/* 4v4 Squad Battle */}
@@ -114,18 +114,18 @@ export default function RoomCreate({
                   onClick={() => setSelectedMode('4v4')}
                   className={`p-3 border clip-steel-sm cursor-pointer flex items-center justify-between transition-all ${
                     selectedMode === '4v4' 
-                      ? 'border-[#00ffcc] bg-[#00ffcc]/10 text-white' 
+                      ? 'border-[#ff6b1a] bg-[#ff6b1a]/10 text-white' 
                       : 'border-slate-800 bg-black/40 text-gray-400 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <Users size={16} className={selectedMode === '4v4' ? 'text-[#00ffcc]' : 'text-gray-500'} />
+                    <Users size={16} className={selectedMode === '4v4' ? 'text-[#ff6b1a]' : 'text-gray-500'} />
                     <div>
                       <span className="font-military text-xs font-bold block">4V4 SQUAD BATTLE</span>
                       <span className="text-[9px] font-mono text-gray-500 block">Team perimeter hacking & code relay</span>
                     </div>
                   </div>
-                  {selectedMode === '4v4' && <Check size={16} className="text-[#00ffcc]" />}
+                  {selectedMode === '4v4' && <Check size={16} className="text-[#ff6b1a]" />}
                 </div>
 
                 {/* 100-Coder Royale */}
@@ -133,7 +133,7 @@ export default function RoomCreate({
                   onClick={() => setSelectedMode('100-royale')}
                   className={`p-3 border clip-steel-sm cursor-pointer flex items-center justify-between transition-all ${
                     selectedMode === '100-royale' 
-                      ? 'border-[#00ffcc] bg-[#00ffcc]/10 text-white' 
+                      ? 'border-[#ff6b1a] bg-[#ff6b1a]/10 text-white' 
                       : 'border-slate-800 bg-black/40 text-gray-400 hover:border-slate-700'
                   }`}
                 >
@@ -144,7 +144,7 @@ export default function RoomCreate({
                       <span className="text-[9px] font-mono text-gray-500 block">Massive battle-royale survival elimination</span>
                     </div>
                   </div>
-                  {selectedMode === '100-royale' && <Check size={16} className="text-[#00ffcc]" />}
+                  {selectedMode === '100-royale' && <Check size={16} className="text-[#ff6b1a]" />}
                 </div>
 
               </div>
@@ -161,11 +161,11 @@ export default function RoomCreate({
                   onClick={() => setSelectedMap('sanhok')}
                   className={`p-2.5 border text-center clip-steel-sm cursor-pointer transition-all ${
                     selectedMap === 'sanhok' 
-                      ? 'border-[#00ffcc] bg-black/60 text-white' 
+                      ? 'border-[#ff6b1a] bg-black/60 text-white' 
                       : 'border-slate-800 bg-black/30 text-gray-400 hover:border-slate-700'
                   }`}
                 >
-                  <span className="font-military text-[11px] font-bold block text-[#00ffcc]">SANHOK</span>
+                  <span className="font-military text-[11px] font-bold block text-[#ff6b1a]">SANHOK</span>
                   <span className="text-[8px] font-mono text-gray-500">Jungle Neon</span>
                 </div>
 
@@ -219,7 +219,7 @@ export default function RoomCreate({
                     onClick={() => setRules(prev => ({ ...prev, shrinkingZone: !prev.shrinkingZone }))}
                     className="bg-transparent border-none cursor-pointer text-gray-400 hover:text-white"
                   >
-                    {rules.shrinkingZone ? <ToggleRight size={22} className="text-[#00ffcc]" /> : <ToggleLeft size={22} />}
+                    {rules.shrinkingZone ? <ToggleRight size={22} className="text-[#ff6b1a]" /> : <ToggleLeft size={22} />}
                   </button>
                 </div>
 
@@ -233,7 +233,7 @@ export default function RoomCreate({
                     onClick={() => setRules(prev => ({ ...prev, noAutoComplete: !prev.noAutoComplete }))}
                     className="bg-transparent border-none cursor-pointer text-gray-400 hover:text-white"
                   >
-                    {rules.noAutoComplete ? <ToggleRight size={22} className="text-[#00ffcc]" /> : <ToggleLeft size={22} />}
+                    {rules.noAutoComplete ? <ToggleRight size={22} className="text-[#ff6b1a]" /> : <ToggleLeft size={22} />}
                   </button>
                 </div>
 
@@ -243,7 +243,7 @@ export default function RoomCreate({
                   <select
                     value={rules.restrictLanguage}
                     onChange={(e) => setRules(prev => ({ ...prev, restrictLanguage: e.target.value }))}
-                    className="w-full bg-[#121620] border border-[#252e3d] text-white font-mono text-xs p-2 rounded focus:outline-none focus:border-[#00ffcc] cursor-pointer"
+                    className="w-full bg-[#121620] border border-[#252e3d] text-white font-mono text-xs p-2 rounded focus:outline-none focus:border-[#ff6b1a] cursor-pointer"
                   >
                     <option value="all">ALLOW ALL (JS, Python, C++, Java)</option>
                     <option value="js">JavaScript (Node.js) ONLY</option>
@@ -264,7 +264,7 @@ export default function RoomCreate({
                   <span className="uppercase">Tactical Room ID (6-Digit):</span>
                   <button 
                     onClick={() => setRoomId(generateRoomId())}
-                    className="text-[#00ffcc] hover:underline flex items-center gap-1 bg-transparent border-none cursor-pointer p-0"
+                    className="text-[#ff6b1a] hover:underline flex items-center gap-1 bg-transparent border-none cursor-pointer p-0"
                   >
                     <RefreshCw size={10} />
                     <span>RE-GENERATE</span>
@@ -275,7 +275,7 @@ export default function RoomCreate({
                     type="text"
                     readOnly
                     value={roomId}
-                    className="w-full bg-[#121620] border border-[#252e3d] text-[#00ffcc] font-military font-bold text-base p-2.5 rounded tracking-widest text-center"
+                    className="w-full bg-[#121620] border border-[#252e3d] text-[#ff6b1a] font-military font-bold text-base p-2.5 rounded tracking-widest text-center"
                   />
                   <Key size={14} className="absolute left-3 top-3.5 text-gray-500" />
                 </div>
@@ -290,7 +290,7 @@ export default function RoomCreate({
                     value={roomPassword}
                     onChange={(e) => setRoomPassword(e.target.value)}
                     placeholder="Leave empty for public room"
-                    className="w-full bg-[#121620] border border-[#252e3d] text-white font-mono text-xs p-2.5 pl-9 rounded focus:outline-none focus:border-[#00ffcc]"
+                    className="w-full bg-[#121620] border border-[#252e3d] text-white font-mono text-xs p-2.5 pl-9 rounded focus:outline-none focus:border-[#ff6b1a]"
                   />
                   <Lock size={14} className="absolute left-3 top-3 text-gray-500" />
                 </div>
@@ -318,7 +318,7 @@ export default function RoomCreate({
           <button
             onClick={handleCreate}
             disabled={isCreating}
-            className="flex-1 py-3.5 bg-[#00ffcc] hover:bg-[#00cca3] text-black font-military font-black text-sm tracking-widest clip-angular-btn transition-all duration-300 border-none cursor-pointer flex items-center justify-center gap-2"
+            className="flex-1 py-3.5 bg-[#ff6b1a] hover:bg-[#00cca3] text-black font-military font-black text-sm tracking-widest clip-angular-btn transition-all duration-300 border-none cursor-pointer flex items-center justify-center gap-2"
           >
             {isCreating ? (
               <>

@@ -24,7 +24,7 @@
 }
 
 .rooms-list-section {
-  background: #0d1017;
+  background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
   padding: 1.5rem;
@@ -83,13 +83,13 @@
   bottom: 2rem;
   right: 2rem;
   background: #0f131d;
-  border: 1px solid #a3e635;
+  border: 1px solid #ff5500;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(163, 230, 53, 0.2);
   border-radius: 8px;
   padding: 0.85rem 1.25rem;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8125rem;
-  color: #a3e635;
+  color: #ff5500;
   display: flex;
   align-items: center;
   gap: 0.5rem;

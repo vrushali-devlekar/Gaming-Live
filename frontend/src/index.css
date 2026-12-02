@@ -2,41 +2,42 @@
 @import "tailwindcss";
 
 :root {
-  --theme-accent-color: #bef264;
-  --theme-accent-hover: #d9f99d;
-  --theme-accent-glow: rgba(190, 242, 100, 0.25);
-  --theme-editor-bg: #090a0e;
-  --theme-container-bg: #060709;
-  --theme-secondary-color: #38bdf8;
-  --theme-secondary-glow: rgba(56, 189, 248, 0.25);
-  --theme-grid-color: rgba(255, 255, 255, 0.02);
-  --theme-panel-bg: rgba(14, 16, 23, 0.92);
-  --theme-panel-border: rgba(255, 255, 255, 0.07);
-  --theme-text-color: #f8fafc;
+  --theme-accent-color: #ff6b1a;
+  --theme-accent-hover: #ff8533;
+  --theme-accent-glow: rgba(255, 107, 26, 0.32);
+  --theme-editor-bg: #08080a;
+  --theme-container-bg: #040406;
+  --theme-secondary-color: #ffffff;
+  --theme-secondary-glow: rgba(255, 255, 255, 0.16);
+  --theme-grid-color: rgba(255, 255, 255, 0.025);
+  --theme-panel-bg: rgba(18, 18, 21, 0.92);
+  --theme-panel-border: rgba(255, 255, 255, 0.08);
+  --theme-text-color: #f4f4f5;
 }
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-display: 'Syne', sans-serif;
-  --font-header: 'Syne', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-serif-editorial: 'Instrument Serif', Georgia, serif;
+  --font-header: 'Plus Jakarta Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-code: 'JetBrains Mono', monospace;
   --font-grotesk: 'Space Grotesk', sans-serif;
   
-  --color-dark-bg: #060709;
-  --color-lobby-bg: #060709;
-  --color-card-bg: #0e1017;
-  --color-panel-bg: #141722;
-  --color-lime: #bef264;
-  --color-lime-hover: #d9f99d;
-  --color-lime-glow: rgba(190, 242, 100, 0.25);
-  --color-steel-light: #1a1e2c;
-  --color-steel-dark: #090a0e;
-  --color-steel-border: rgba(255, 255, 255, 0.06);
-  --color-hud-green: #bef264;
+  --color-dark-bg: #040406;
+  --color-lobby-bg: #040406;
+  --color-card-bg: #0d0d10;
+  --color-panel-bg: #121215;
+  --color-lime: #ff6b1a;
+  --color-lime-hover: #ff8533;
+  --color-lime-glow: rgba(255, 107, 26, 0.3);
+  --color-steel-light: #1a1a1e;
+  --color-steel-dark: #08080a;
+  --color-steel-border: rgba(255, 255, 255, 0.08);
+  --color-hud-green: #ff6b1a;
   --color-hud-red: #f43f5e;
-  --color-hud-cyan: #38bdf8;
-  --color-hud-amber: #fbbf24;
+  --color-hud-cyan: #ffffff;
+  --color-hud-amber: #ff6b1a;
 }
 
 @layer base {
@@ -45,8 +46,8 @@
   }
 
   body {
-    background-color: #060709;
-    color: #f1f5f9;
+    background-color: #040406;
+    color: #f4f4f5;
     font-family: 'Plus Jakarta Sans', sans-serif;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
@@ -60,16 +61,16 @@
   }
   
   ::-webkit-scrollbar-track {
-    background: #060709;
+    background: #040406;
   }
   
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 4px;
   }
   
   ::-webkit-scrollbar-thumb:hover {
-    background: #bef264;
+    background: #ff6b1a;
   }
 }
 
@@ -78,8 +79,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #bef264;
-  box-shadow: 0 0 8px #bef264;
+  background-color: #ff6b1a;
+  box-shadow: 0 0 8px #ff6b1a;
   display: inline-block;
 }
 

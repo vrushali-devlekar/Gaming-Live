@@ -26,7 +26,7 @@
    DOSSIER CARD
    -------------------------------------------------------------------------- */
 .profile-dossier-card {
-  background: #0d1017;
+  background: #121215;
   border: 1px solid rgba(163, 230, 53, 0.25);
   border-radius: 10px;
   padding: 1.75rem;
@@ -52,7 +52,7 @@
   height: 96px;
   border-radius: 10px;
   background: #161c2b;
-  border: 2px solid #a3e635;
+  border: 2px solid #ff5500;
   box-shadow: 0 0 16px rgba(163, 230, 53, 0.25);
 }
 
@@ -60,7 +60,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
   font-weight: 700;
-  color: #a3e635;
+  color: #ff5500;
   background: rgba(163, 230, 53, 0.1);
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
@@ -80,7 +80,7 @@
   gap: 0.35rem;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
-  color: #a3e635;
+  color: #ff5500;
   font-weight: 700;
 }
 
@@ -106,8 +106,8 @@
 
 .level-fill-bar {
   height: 100%;
-  background: #a3e635;
-  box-shadow: 0 0 10px #a3e635;
+  background: #ff5500;
+  box-shadow: 0 0 10px #ff5500;
 }
 
 .dossier-stats-col {
@@ -170,7 +170,7 @@
 }
 
 .analytics-tab-btn.active {
-  color: #a3e635;
+  color: #ff5500;
   background: rgba(163, 230, 53, 0.08);
   border-color: rgba(163, 230, 53, 0.3);
 }
@@ -185,7 +185,7 @@
 }
 
 .match-card {
-  background: #0d1017;
+  background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   padding: 1rem 1.25rem;
@@ -211,7 +211,7 @@
   padding: 0.15rem 0.5rem;
   border-radius: 3px;
 }
-.match-badge.victory { background: rgba(163, 230, 53, 0.15); color: #a3e635; }
+.match-badge.victory { background: rgba(163, 230, 53, 0.15); color: #ff5500; }
 .match-badge.defeat { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
 
 .match-problem-title {
@@ -226,7 +226,7 @@
   font-size: 0.8125rem;
   font-weight: 800;
 }
-.match-mmr-delta.positive { color: #a3e635; }
+.match-mmr-delta.positive { color: #ff5500; }
 .match-mmr-delta.negative { color: #f43f5e; }
 
 .match-card-meta {
@@ -247,7 +247,7 @@
 }
 
 .repo-card {
-  background: #0d1017;
+  background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   padding: 1.25rem;
@@ -257,7 +257,7 @@
 }
 
 .repo-card:hover {
-  border-color: rgba(56, 189, 248, 0.35);
+  border-color: rgba(255, 133, 51, 0.35);
   transform: translateY(-2px);
 }
 
@@ -281,7 +281,7 @@
 }
 
 .repo-link:hover {
-  color: #38bdf8;
+  color: #ff8533;
 }
 
 .repo-desc {
@@ -303,8 +303,8 @@
 .repo-lang-pill {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.1);
+  color: #ff8533;
+  background: rgba(255, 133, 51, 0.1);
   padding: 0.15rem 0.45rem;
   border-radius: 3px;
 }
@@ -316,7 +316,7 @@
 }
 
 .matrix-card {
-  background: #0d1017;
+  background: #121215;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   padding: 1.5rem;

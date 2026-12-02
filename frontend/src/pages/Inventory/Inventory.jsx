@@ -31,7 +31,7 @@ export default function Inventory() {
       name: 'CYBER WRAP MUMMY OUTFIT', 
       category: 'outfit',
       tier: 'LEGENDARY', 
-      color: '#f59e0b', 
+      color: '#ff6b1a', 
       desc: 'The legendary cybernetic bandage wrap set for elite competitive dueling coders.',
       equippedBonus: '+15% XP Multiplier'
     },
@@ -40,7 +40,7 @@ export default function Inventory() {
       name: 'M416 GLACIER WEAPON FINISH', 
       category: 'weapon',
       tier: 'LEGENDARY', 
-      color: '#f59e0b', 
+      color: '#ff6b1a', 
       desc: 'Ice-crystallized code compiler weapon skin with custom elimination broadcast effect.',
       equippedBonus: 'Custom Killfeed Glow'
     },
@@ -49,7 +49,7 @@ export default function Inventory() {
       name: 'SPETSNAZ TITANIUM LEVEL 3 HELMET', 
       category: 'gear',
       tier: 'EPIC', 
-      color: '#38bdf8', 
+      color: '#ff8533', 
       desc: 'Heavy titanium armor helmet providing one-time HP penalty deflection.',
       equippedBonus: 'Damage Recoil Shield'
     },
@@ -58,7 +58,7 @@ export default function Inventory() {
       name: '2.5X ALGORITHM XP BOOST CARD', 
       category: 'booster',
       tier: 'RARE', 
-      color: '#a3e635', 
+      color: '#ff5500', 
       desc: 'Consumable boost card granting x2.5 battle points and MMR multiplier for 24 hours.',
       equippedBonus: 'Active 24h'
     },
@@ -67,7 +67,7 @@ export default function Inventory() {
       name: 'LIME MATRIX MONOFILAMENT BLADE', 
       category: 'weapon',
       tier: 'EPIC', 
-      color: '#38bdf8', 
+      color: '#ff8533', 
       desc: 'Acid-lime glowing monofilament melee blade with reactive syntax pulses.',
       equippedBonus: '+5 Battle Points/Duel'
     },
@@ -76,7 +76,7 @@ export default function Inventory() {
       name: 'TACTICAL CYBERNETIC HOOD', 
       category: 'outfit',
       tier: 'RARE', 
-      color: '#a3e635', 
+      color: '#ff5500', 
       desc: 'Lightweight stealth hood for low-latency coding infiltration.',
       equippedBonus: 'Cosmetic Flair'
     }
@@ -109,7 +109,7 @@ export default function Inventory() {
                 3D OPERATOR LOCKER
               </span>
             </div>
-            <span className="text-[10px] font-mono text-lime px-2 py-0.5 bg-[#a3e635]/10 rounded border border-[#a3e635]/25">
+            <span className="text-[10px] font-mono text-lime px-2 py-0.5 bg-[#ff5500]/10 rounded border border-[#ff5500]/25">
               WEBGL REALTIME
             </span>
           </div>

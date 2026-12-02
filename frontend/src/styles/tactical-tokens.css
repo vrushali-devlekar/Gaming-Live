@@ -3,46 +3,48 @@
    Art-directed aesthetic: Underground Digital Arena × Premium Creative Studio
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-  /* Editorial Palette: Pure Dark with Charcoal Depth */
-  --bg-pitch: #060709;
-  --bg-deep: #090a0e;
-  --bg-surface: #0e1017;
-  --bg-surface-raised: #141722;
-  --bg-surface-elevated: #1a1e2c;
-  --bg-subtle-overlay: rgba(255, 255, 255, 0.02);
+  /* Pitch Black & Charcoal Editorial Showcase Palette */
+  --bg-pitch: #040406;
+  --bg-deep: #08080a;
+  --bg-surface: #0d0d10;
+  --bg-surface-raised: #121215;
+  --bg-surface-elevated: #1a1a1e;
+  --bg-subtle-overlay: rgba(255, 255, 255, 0.025);
 
-  /* Primary Accent: Restrained Electric Lime */
-  --accent-lime: #bef264;
-  --accent-lime-core: #a3e635;
-  --accent-lime-dark: #65a30d;
-  --accent-lime-glow: rgba(190, 242, 100, 0.2);
-  --accent-lime-tint: rgba(190, 242, 100, 0.08);
+  /* Primary Accent: Fiery Tangelo Orange */
+  --accent-lime: #ff6b1a;
+  --accent-lime-core: #ff5500;
+  --accent-lime-dark: #c2410c;
+  --accent-champagne: #ff8533;
+  --accent-lime-glow: rgba(255, 107, 26, 0.3);
+  --accent-lime-tint: rgba(255, 107, 26, 0.1);
 
   /* Functional Accents */
   --accent-violet: #a78bfa;
-  --accent-cyan: #38bdf8;
-  --accent-amber: #fbbf24;
+  --accent-cyan: #ffffff;
+  --accent-amber: #ff6b1a;
   --accent-crimson: #f43f5e;
 
-  /* Refined Typography Tones (Warm Whites & Metallic Slates) */
-  --text-white: #f8fafc;
-  --text-warm-white: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-faint: #475569;
+  /* Refined Typography Tones */
+  --text-white: #ffffff;
+  --text-warm-white: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-faint: #52525b;
 
   /* Subtle Editorial Borders & Grid lines */
-  --border-hairline: rgba(255, 255, 255, 0.06);
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --border-lime: rgba(190, 242, 100, 0.35);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-hover: rgba(255, 107, 26, 0.45);
+  --border-lime: rgba(255, 107, 26, 0.45);
 
   /* Typography Stacks */
-  --font-display: 'Syne', 'Clash Display', 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  --font-header: 'Syne', 'Clash Display', 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
+  --font-serif-editorial: 'Instrument Serif', Georgia, serif;
+  --font-header: 'Plus Jakarta Sans', 'Space Grotesk', sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-grotesk: 'Space Grotesk', sans-serif;

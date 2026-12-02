@@ -33,15 +33,15 @@ export default function Login() {
       {/* TOP HEADER BAR */}
       <header className="login-top-bar">
         <Link to="/" className="flex items-center gap-3 text-decoration-none">
-          <div className="w-8 h-8 bg-[#a3e635]/15 border border-[#a3e635] flex items-center justify-center rounded">
-            <Swords size={18} className="text-[#a3e635]" />
+          <div className="w-8 h-8 bg-[#ff5500]/15 border border-[#ff5500] flex items-center justify-center rounded">
+            <Swords size={18} className="text-[#ff5500]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-header text-base tracking-wider text-white font-extrabold leading-none">
                 CODE<span className="text-lime">//</span>BATTLE
               </h1>
-              <span className="text-[9px] font-mono px-1.5 py-0.5 bg-[#a3e635]/10 border border-[#a3e635]/30 text-[#a3e635] font-bold rounded">
+              <span className="text-[9px] font-mono px-1.5 py-0.5 bg-[#ff5500]/10 border border-[#ff5500]/30 text-[#ff5500] font-bold rounded">
                 CYBER ARENA
               </span>
             </div>
@@ -83,7 +83,7 @@ export default function Login() {
             
             {/* Security Badge */}
             <div className="flex flex-col items-center gap-2 mb-4">
-              <div className="w-12 h-12 bg-[#a3e635]/10 border border-[#a3e635] text-[#a3e635] flex items-center justify-center rounded-lg shadow-[0_0_20px_rgba(163,230,53,0.2)]">
+              <div className="w-12 h-12 bg-[#ff5500]/10 border border-[#ff5500] text-[#ff5500] flex items-center justify-center rounded-lg shadow-[0_0_20px_rgba(163,230,53,0.2)]">
                 <Shield size={22} />
               </div>
               <span className="text-[10px] font-mono text-lime tracking-widest uppercase font-bold flex items-center gap-1">
@@ -122,7 +122,7 @@ export default function Login() {
                 className="oauth-btn google-btn"
               >
                 <div className="flex items-center gap-3">
-                  <svg className="w-4 h-4 fill-[#f59e0b]" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 fill-[#ff6b1a]" viewBox="0 0 24 24">
                     <path d="M12.24 10.285V13.4h6.86c-.277 1.56-1.602 4.585-6.86 4.585-4.54 0-8.24-3.765-8.24-8.4s3.7-8.4 8.24-8.4c2.58 0 4.307 1.095 5.298 2.045l2.465-2.37C18.251 1.21 15.497 0 12.24 0 5.58 0 0 5.37 0 12s5.58 12 12.24 12c6.96 0 11.57-4.89 11.57-11.79 0-.795-.085-1.4-.185-1.925H12.24z"/>
                   </svg>
                   <span>Continue with <strong className="text-white">Google</strong></span>

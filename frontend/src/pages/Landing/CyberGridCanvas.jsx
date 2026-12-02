@@ -56,11 +56,11 @@ export default function CyberGridCanvas() {
         this.vy = (Math.random() - 0.5) * 0.25 - 0.05; 
         this.size = Math.random() * 1.5 + 1.0;
         
-        // Ultra-subtle tactical ember colors
-        const isAmber = Math.random() > 0.45;
+        // Ultra-subtle luxury amber & champagne ember colors
+        const isAmber = Math.random() > 0.35;
         this.color = isAmber 
-          ? 'rgba(245, 158, 11, 0.12)' 
-          : 'rgba(0, 245, 212, 0.15)';
+          ? 'rgba(245, 158, 11, 0.14)' 
+          : 'rgba(253, 230, 138, 0.11)';
         
         this.pulsePhase = Math.random() * Math.PI * 2;
         this.pulseSpeed = Math.random() * 0.015 + 0.008;

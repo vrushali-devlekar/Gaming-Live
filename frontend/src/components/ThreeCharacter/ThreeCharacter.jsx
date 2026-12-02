@@ -318,8 +318,8 @@ export default function ThreeCharacter({ activeTheme }) {
 
       {isLoading && (
         <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-xs z-20 pointer-events-none">
-          <div className="w-10 h-10 border-2 border-[#00f5d4]/30 border-t-[#00f5d4] rounded-full animate-spin mb-3"></div>
-          <span className="font-military text-xs text-[#00f5d4] tracking-widest font-bold animate-pulse">
+          <div className="w-10 h-10 border-2 border-[#ff6b1a]/30 border-t-[#ff6b1a] rounded-full animate-spin mb-3"></div>
+          <span className="font-military text-xs text-[#ff6b1a] tracking-widest font-bold animate-pulse">
             LOADING LONE SURVIVOR OPERATOR...
           </span>
         </div>

@@ -145,12 +145,12 @@ export default function BattleChat({ socket, matchId, currentUser, onNewKillfeed
           {/* Header Bar */}
           <div className="chat-header-bar">
             <div className="flex items-center gap-2">
-              <Radio size={16} className="text-[#00ffcc] animate-pulse" />
+              <Radio size={16} className="text-[#ff6b1a] animate-pulse" />
               <div>
                 <span className="font-military text-sm text-white font-bold tracking-wider block leading-none">
                   TACTICAL RADIO COMMS
                 </span>
-                <span className="font-mono text-[9px] text-[#00ffcc] tracking-widest block mt-0.5">
+                <span className="font-mono text-[9px] text-[#ff6b1a] tracking-widest block mt-0.5">
                   SECURE CHANNEL PORT_5005
                 </span>
               </div>
@@ -193,9 +193,9 @@ export default function BattleChat({ socket, matchId, currentUser, onNewKillfeed
 
               if (isSystem) {
                 return (
-                  <div key={msg.id || index} className="text-center font-mono text-[10px] text-[#00ffcc] my-1 bg-black/60 p-2 border border-[#00ffcc]/30 rounded">
+                  <div key={msg.id || index} className="text-center font-mono text-[10px] text-[#ff6b1a] my-1 bg-black/60 p-2 border border-[#ff6b1a]/30 rounded">
                     {msg.message}
-                    <span className="block text-[8px] text-[#00ffcc]/60 mt-0.5">{formatMessageTime(msg.timestamp)}</span>
+                    <span className="block text-[8px] text-[#ff6b1a]/60 mt-0.5">{formatMessageTime(msg.timestamp)}</span>
                   </div>
                 );
               }
@@ -204,7 +204,7 @@ export default function BattleChat({ socket, matchId, currentUser, onNewKillfeed
                 <div key={msg.id || index} className={`chat-bubble ${isOwn ? 'own' : 'opponent'}`}>
                   <div className="chat-sender-name">
                     <img src={msg.senderAvatar} alt="Avatar" className="w-4 h-4 rounded-full border border-current" />
-                    <span className={isOwn ? 'text-[#00ffcc]' : 'text-[#facc15]'}>
+                    <span className={isOwn ? 'text-[#ff6b1a]' : 'text-[#facc15]'}>
                       {msg.senderName}
                     </span>
                   </div>

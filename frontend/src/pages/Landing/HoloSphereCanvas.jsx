@@ -24,21 +24,21 @@ export default function HoloSphereCanvas() {
     // 2. Holographic Outer Sphere (Icosahedron Wireframe)
     const icoGeometry = new THREE.IcosahedronGeometry(1.8, 3);
     const wireframeMaterial = new THREE.MeshBasicMaterial({
-      color: 0x00ffcc,
+      color: 0xf59e0b,
       wireframe: true,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.28,
     });
     const holoSphere = new THREE.Mesh(icoGeometry, wireframeMaterial);
     scene.add(holoSphere);
 
-    // 3. Inner Core Sphere (Denser Wireframe with Yellow Glow)
+    // 3. Inner Core Sphere (Denser Wireframe with Champagne Glow)
     const coreGeometry = new THREE.IcosahedronGeometry(1.1, 2);
     const coreMaterial = new THREE.MeshBasicMaterial({
-      color: 0xfacc15,
+      color: 0xfde68a,
       wireframe: true,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.38,
     });
     const coreSphere = new THREE.Mesh(coreGeometry, coreMaterial);
     scene.add(coreSphere);
@@ -46,10 +46,10 @@ export default function HoloSphereCanvas() {
     // 4. Rotating Equator Ring / Target Radar Scanner
     const ringGeometry = new THREE.RingGeometry(2.1, 2.15, 64);
     const ringMaterial = new THREE.MeshBasicMaterial({
-      color: 0x00ffcc,
+      color: 0xf59e0b,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.55,
     });
     const scannerRing1 = new THREE.Mesh(ringGeometry, ringMaterial);
     scannerRing1.rotation.x = Math.PI / 2;
@@ -58,10 +58,10 @@ export default function HoloSphereCanvas() {
     const scannerRing2 = new THREE.Mesh(
       new THREE.RingGeometry(2.3, 2.33, 48),
       new THREE.MeshBasicMaterial({
-        color: 0xff4757,
+        color: 0xd97706,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.4,
+        opacity: 0.38,
       })
     );
     scannerRing2.rotation.x = Math.PI / 3;
@@ -89,10 +89,10 @@ export default function HoloSphereCanvas() {
     particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
 
     const particleMaterial = new THREE.PointsMaterial({
-      color: 0x00ffcc,
+      color: 0xfde68a,
       size: 0.04,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.75,
       blending: THREE.AdditiveBlending,
     });
 
@@ -102,10 +102,10 @@ export default function HoloSphereCanvas() {
     // 6. Pulse Ping Effect Rings
     const pingGeometry = new THREE.RingGeometry(0.1, 0.15, 32);
     const pingMaterial = new THREE.MeshBasicMaterial({
-      color: 0x00ffcc,
+      color: 0xf59e0b,
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.7,
     });
     const pingMesh = new THREE.Mesh(pingGeometry, pingMaterial);
     scene.add(pingMesh);
@@ -189,27 +189,27 @@ export default function HoloSphereCanvas() {
       {/* Cybernetic HUD Target Overlay Graphics */}
       <div className="absolute inset-0 pointer-events-none z-20 flex flex-col justify-between p-4">
         {/* Top Corner Markers */}
-        <div className="flex justify-between items-center text-[10px] font-mono text-[#00ffcc]">
-          <span className="flex items-center gap-1 border-l-2 border-t-2 border-[#00ffcc] pl-1.5 pt-1">
+        <div className="flex justify-between items-center text-[10px] font-mono text-[#f59e0b]/90">
+          <span className="flex items-center gap-1 border-l border-t border-[#f59e0b]/50 pl-1.5 pt-1">
             TARGET_LOCK // SYS_42
           </span>
-          <span className="border-r-2 border-t-2 border-[#00ffcc] pr-1.5 pt-1">
+          <span className="border-r border-t border-[#f59e0b]/50 pr-1.5 pt-1">
             GRID: 48°21'N
           </span>
         </div>
 
         {/* Center Target Reticle */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border border-[#00ffcc]/20 rounded-full flex items-center justify-center pointer-events-none">
-          <div className="w-32 h-32 border border-[#facc15]/30 rounded-full animate-ping" />
-          <div className="w-1.5 h-1.5 bg-[#00ffcc] rounded-full shadow-[0_0_10px_#00ffcc]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 border border-[#f59e0b]/15 rounded-full flex items-center justify-center pointer-events-none">
+          <div className="w-32 h-32 border border-[#fde68a]/25 rounded-full animate-ping" />
+          <div className="w-1.5 h-1.5 bg-[#f59e0b] rounded-full shadow-[0_0_10px_#f59e0b]" />
         </div>
 
         {/* Bottom Corner Markers */}
         <div className="flex justify-between items-center text-[10px] font-mono text-gray-400">
-          <span className="border-l-2 border-b-2 border-[#00ffcc] pl-1.5 pb-1 text-[#facc15]">
+          <span className="border-l border-b border-[#f59e0b]/50 pl-1.5 pb-1 text-[#fde68a]">
             CORE: STABLE 99.8%
           </span>
-          <span className="border-r-2 border-b-2 border-[#00ffcc] pr-1.5 pb-1 text-[#00ffcc]">
+          <span className="border-r border-b border-[#f59e0b]/50 pr-1.5 pb-1 text-[#f59e0b]">
             HOLOGRAM V3.1
           </span>
         </div>
