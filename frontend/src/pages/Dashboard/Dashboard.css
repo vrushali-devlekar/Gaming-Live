@@ -5,11 +5,11 @@
 .cyber-dashboard-viewport {
   width: 100%;
   min-height: 100vh;
-  background-color: #06070a;
-  color: #f1f5f9;
+  background-color: #050507;
+  color: #f4f4f5;
   display: flex;
   flex-direction: column;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   position: relative;
 }
 
@@ -207,21 +207,21 @@
 
 /* Center Column */
 .operational-hero-banner {
-  background: radial-gradient(ellipse 90% 80% at 85% 15%, rgba(163, 230, 53, 0.08), transparent 70%), #121215;
-  border-color: rgba(163, 230, 53, 0.25);
+  background: radial-gradient(ellipse 90% 80% at 85% 15%, rgba(245, 158, 11, 0.1), transparent 70%), #0B0C10;
+  border-color: rgba(245, 158, 11, 0.25);
 }
 
 .info-chip {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.25rem 0.6rem;
+  padding: 0.3rem 0.65rem;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 4px;
+  border-radius: 6px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.7rem;
-  color: #cbd5e1;
+  color: #d4d4d8;
 }
 
 .mission-item-card {
@@ -308,14 +308,8 @@
   padding: 0.1rem 0.4rem;
   border-radius: 3px;
 }
-.match-result-pill.victory { background: rgba(163, 230, 53, 0.15); color: #ff5500; }
+.match-result-pill.victory { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
 .match-result-pill.defeat { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
-
-/* Audio Strip */
-.audio-panel-strip {
-  background: #090b10;
-  border-color: rgba(255, 255, 255, 0.08);
-}
 
 .equalizer-indicator {
   display: flex;
@@ -327,7 +321,7 @@
 .eq-bar {
   width: 2px;
   height: 100%;
-  background: #ff5500;
+  background: #f59e0b;
   border-radius: 1px;
 }
 

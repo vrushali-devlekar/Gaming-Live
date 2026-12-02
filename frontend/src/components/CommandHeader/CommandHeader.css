@@ -4,28 +4,21 @@
 
 .editorial-app-header {
   width: 100%;
-  background: rgba(6, 7, 9, 0.9);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  position: relative;
+  background: rgba(5, 5, 7, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
   z-index: 50;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
 
-.header-inner {
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 0.75rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .brand-badge-container {
@@ -36,16 +29,16 @@
 }
 
 .header-brand-dot {
-  width: 6px;
-  height: 6px;
-  background: #ff6b1a;
+  width: 7px;
+  height: 7px;
+  background: #f59e0b;
   border-radius: 50%;
-  box-shadow: 0 0 8px #ff6b1a;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
 }
 
 .header-brand-text {
   font-family: 'Syne', sans-serif;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: #ffffff;
   letter-spacing: -0.02em;

@@ -45,30 +45,23 @@ export default function CommandHeader({ onOpenSettings }) {
   };
 
   const username = user?.username || 'GHOST_OPERATOR';
-  const rank = user?.rank || 'Conqueror Tier';
+  const rawRank = user?.rank || 'Conqueror Tier';
+  const shortRank = rawRank.replace(/\s*Tier$/i, '');
   const mmr = user?.stats?.mmr || user?.mmr || '3,850';
 
   return (
     <header className="editorial-app-header">
-      <div className="header-inner">
+      <div className="h-16 px-6 max-w-[1440px] mx-auto flex items-center justify-between gap-4">
         {/* Left: Brand Identity */}
-        <div className="header-left">
-          <Link to="/" className="brand-badge-container">
-            <span className="header-brand-dot"></span>
-            <span className="header-brand-text">
-              CODEBATTLE<span className="text-lime">.</span>
-            </span>
-          </Link>
+        <Link to="/" className="brand-badge-container whitespace-nowrap shrink-0">
+          <span className="header-brand-dot"></span>
+          <span className="header-brand-text">
+            CODEBATTLE<span className="text-amber-500">.</span>
+          </span>
+        </Link>
 
-          <div className="operator-quick-pill desktop-only">
-            <span className="status-beacon-green"></span>
-            <span className="operator-callsign">{username}</span>
-            <span className="operator-tier-badge">{rank}</span>
-          </div>
-        </div>
-
-        {/* Center: Desktop Navigation */}
-        <nav className="header-nav desktop-only">
+        {/* Center: Compact Desktop Navigation */}
+        <nav className="desktop-only flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentPath === item.path;
@@ -76,52 +69,43 @@ export default function CommandHeader({ onOpenSettings }) {
               <button
                 key={item.path}
                 onClick={() => navigate(item.path)}
-                className={`nav-link-btn ${isActive ? 'active' : ''} ${item.highlight ? 'highlight-arena' : ''}`}
+                className={`whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-white/[0.08] text-white border border-white/15'
+                    : item.highlight
+                      ? 'bg-amber-500/10 text-amber-400 border border-amber-500/25 hover:bg-amber-500/20'
+                      : 'text-zinc-400 hover:text-white hover:bg-white/[0.04] border border-transparent'
+                }`}
               >
-                <Icon size={14} />
+                <Icon size={13} className="shrink-0" />
                 <span>{item.label}</span>
-                {item.highlight && <span className="live-dot" />}
               </button>
             );
           })}
         </nav>
 
-        {/* Right: Telemetry & User Menu */}
-        <div className="header-right">
-          <div className="telemetry-pill desktop-only">
-            <Zap size={13} className="text-lime" />
-            <span className="telemetry-label">MMR</span>
-            <span className="telemetry-val">{mmr}</span>
-          </div>
-
-          <button 
-            onClick={onOpenSettings}
-            className="action-icon-btn"
-            title="Settings"
-          >
-            <Settings size={16} />
-          </button>
-
-          {/* User Profile Pill / Logout */}
-          <div className="relative">
+        {/* Right: User Badge + MMR Pill + Settings */}
+        <div className="flex items-center gap-3 shrink-0">
+          {/* User Profile Pill / Dropdown */}
+          <div className="relative shrink-0">
             <button
               onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-              className="user-profile-btn"
+              className="desktop-only inline-flex items-center gap-2 whitespace-nowrap px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-amber-500/40 text-xs font-medium text-zinc-100 transition-all cursor-pointer"
             >
               <img 
                 src={user?.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${username}`}
                 alt="Avatar"
-                className="user-avatar-tiny"
+                className="w-5 h-5 rounded-full bg-zinc-900 shrink-0"
               />
-              <span className="user-name-label desktop-only">{username}</span>
-              <ChevronDown size={13} className="text-muted desktop-only" />
+              <span className="whitespace-nowrap">{username} • <span className="text-amber-400">{shortRank}</span></span>
+              <ChevronDown size={13} className="text-zinc-400 shrink-0" />
             </button>
 
             {userDropdownOpen && (
               <div className="user-dropdown-menu">
                 <div className="dropdown-header">
                   <span className="dropdown-username">{username}</span>
-                  <span className="dropdown-rank">{rank}</span>
+                  <span className="dropdown-rank">{rawRank}</span>
                 </div>
                 <div className="dropdown-divider" />
                 <button onClick={() => { setUserDropdownOpen(false); navigate('/analytics'); }} className="dropdown-item">
@@ -145,10 +129,23 @@ export default function CommandHeader({ onOpenSettings }) {
             )}
           </div>
 
+          <div className="desktop-only inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs font-mono font-semibold text-amber-400">
+            <Zap size={12} className="shrink-0" />
+            <span>{mmr} MMR</span>
+          </div>
+
+          <button 
+            onClick={onOpenSettings}
+            className="action-icon-btn shrink-0"
+            title="Settings"
+          >
+            <Settings size={15} />
+          </button>
+
           {/* Mobile Menu Toggle Button */}
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="mobile-menu-toggle mobile-only"
+            className="mobile-menu-toggle mobile-only shrink-0"
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -168,7 +165,7 @@ export default function CommandHeader({ onOpenSettings }) {
               />
               <div>
                 <span className="font-display text-sm text-white font-bold block">{username}</span>
-                <span className="font-mono text-[11px] text-lime">{rank} • {mmr} MMR</span>
+                <span className="font-mono text-[11px] text-amber-400">{rawRank} • {mmr} MMR</span>
               </div>
             </div>
 

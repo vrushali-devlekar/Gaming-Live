@@ -119,130 +119,132 @@ export default function Dashboard() {
       <CommandHeader onOpenSettings={() => setIsSettingsOpen(true)} />
 
       {/* Main Dashboard Layout Grid */}
-      <main className="dashboard-main-container">
+      <main className="w-full max-w-[1440px] mx-auto px-6 py-6 flex flex-col gap-6">
         
         {/* ================= TOP STATS OVERVIEW CARDS ================= */}
-        <section className="stats-overview-grid">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Card 1: Rank & Division */}
-          <div className="stat-card">
-            <div className="stat-icon-box lime">
+          <div className="bg-[#0B0C10] border border-white/[0.08] hover:border-amber-500/35 rounded-2xl p-5 flex items-center gap-4 transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
               <Trophy size={18} />
             </div>
-            <div className="stat-meta">
-              <span className="stat-label">SEASON TIER</span>
-              <span className="stat-value text-lime">{rank}</span>
-              <span className="stat-sub">Top 1.2% Globally</span>
+            <div className="min-w-0">
+              <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-400 uppercase block">SEASON TIER</span>
+              <span className="font-display text-lg font-extrabold text-amber-400 leading-tight block truncate">{rank}</span>
+              <span className="text-xs text-zinc-400 block">Top 1.2% Globally</span>
             </div>
           </div>
 
           {/* Card 2: Rating MMR */}
-          <div className="stat-card">
-            <div className="stat-icon-box cyan">
+          <div className="bg-[#0B0C10] border border-white/[0.08] hover:border-amber-500/35 rounded-2xl p-5 flex items-center gap-4 transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
               <Zap size={18} />
             </div>
-            <div className="stat-meta">
-              <span className="stat-label">RATING TELEMETRY</span>
-              <span className="stat-value text-cyan">{mmr} MMR</span>
-              <span className="stat-sub">+120 MMR This Week</span>
+            <div className="min-w-0">
+              <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-400 uppercase block">RATING TELEMETRY</span>
+              <span className="font-display text-lg font-extrabold text-white leading-tight block truncate">{mmr} MMR</span>
+              <span className="text-xs text-zinc-400 block">+120 MMR This Week</span>
             </div>
           </div>
 
           {/* Card 3: Win Rate & Streak */}
-          <div className="stat-card">
-            <div className="stat-icon-box amber">
+          <div className="bg-[#0B0C10] border border-white/[0.08] hover:border-amber-500/35 rounded-2xl p-5 flex items-center gap-4 transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
               <TrendingUp size={18} />
             </div>
-            <div className="stat-meta">
-              <span className="stat-label">WIN RATE & STREAK</span>
-              <span className="stat-value text-amber">{winRate} ({streak})</span>
-              <span className="stat-sub">48 Battles Completed</span>
+            <div className="min-w-0">
+              <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-400 uppercase block">WIN RATE &amp; STREAK</span>
+              <span className="font-display text-lg font-extrabold text-amber-400 leading-tight block truncate">{winRate} <span className="font-sans text-xs font-semibold text-zinc-300">({streak})</span></span>
+              <span className="text-xs text-zinc-400 block">48 Battles Completed</span>
             </div>
           </div>
 
           {/* Card 4: Clan Affiliation */}
-          <div className="stat-card">
-            <div className="stat-icon-box lime">
+          <div className="bg-[#0B0C10] border border-white/[0.08] hover:border-amber-500/35 rounded-2xl p-5 flex items-center gap-4 transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
               <Users size={18} />
             </div>
-            <div className="stat-meta">
-              <span className="stat-label">TACTICAL SQUAD</span>
-              <span className="stat-value">TASK FORCE 141</span>
-              <span className="stat-sub">Rank #01 Asia-South</span>
+            <div className="min-w-0">
+              <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-400 uppercase block">TACTICAL SQUAD</span>
+              <span className="font-display text-lg font-extrabold text-white leading-tight block truncate">TASK FORCE 141</span>
+              <span className="text-xs text-zinc-400 block">Rank #01 Asia-South</span>
             </div>
           </div>
         </section>
 
         {/* ================= 3-COLUMN WORKSPACE ================= */}
-        <section className="dashboard-workspace-grid">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           
-          {/* LEFT 30%: Quick Match Launch & Active Challengers */}
-          <div className="workspace-column flex flex-col gap-4">
+          {/* LEFT 3 COLS: Quick Match Launch & Active Challengers */}
+          <div className="lg:col-span-3 flex flex-col gap-6">
             
             {/* Quick Match Launch Panel */}
-            <div className="cyber-panel p-5">
-              <div className="panel-header">
-                <div className="flex items-center gap-2">
-                  <Swords size={16} className="text-lime" />
-                  <h3 className="panel-title">DUEL DEPLOYMENT</h3>
+            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Swords size={16} className="text-amber-400 shrink-0" />
+                  <h3 className="text-sm font-semibold tracking-wide text-white uppercase truncate">DUEL DEPLOYMENT</h3>
                 </div>
-                <span className="panel-badge-green">QUEUES OPEN</span>
+                <span className="shrink-0 font-mono text-[10px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-md">QUEUES OPEN</span>
               </div>
 
-              <p className="text-xs text-muted font-mono mb-4 leading-relaxed">
+              <p className="text-xs text-zinc-400 mb-4 leading-relaxed">
                 Launch an instant 1v1 algorithmic duel or dispatch custom room invites to rival coders.
               </p>
 
               <div className="flex flex-col gap-2.5">
                 <button
                   onClick={() => navigate('/arena')}
-                  className="btn-cyber-primary w-full py-3"
+                  className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-all cursor-pointer bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-lg shadow-amber-500/20 hover:brightness-110"
                 >
-                  <Swords size={16} />
+                  <Swords size={15} className="shrink-0" />
                   <span>START 1V1 DUEL ARENA</span>
                 </button>
 
                 <button
                   onClick={() => navigate('/rooms')}
-                  className="btn-cyber-secondary w-full py-2.5"
+                  className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-semibold text-xs tracking-wider uppercase transition-all cursor-pointer bg-white/[0.04] border border-white/10 text-zinc-100 hover:border-amber-500/40 hover:bg-white/[0.07]"
                 >
-                  <DoorOpen size={16} className="text-cyan" />
+                  <DoorOpen size={15} className="text-amber-400 shrink-0" />
                   <span>CUSTOM ROOM LOBBY</span>
                 </button>
 
                 <button
                   onClick={() => setIsInviteModalOpen(true)}
-                  className="btn-cyber-ghost w-full"
+                  className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-semibold text-xs tracking-wider uppercase transition-all cursor-pointer bg-transparent border border-white/10 text-zinc-300 hover:text-white hover:border-white/25"
                 >
-                  <UserPlus size={14} />
+                  <UserPlus size={15} className="shrink-0" />
                   <span>Dispatch Target Invite</span>
                 </button>
               </div>
             </div>
 
             {/* Active Challengers Roster */}
-            <div className="cyber-panel p-5 flex-1 flex flex-col min-h-[300px]">
-              <div className="panel-header">
-                <div className="flex items-center gap-2">
-                  <Crosshair size={16} className="text-amber" />
-                  <h3 className="panel-title">ACTIVE CHALLENGERS</h3>
+            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5 flex-1 flex flex-col">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Crosshair size={16} className="text-amber-400 shrink-0" />
+                  <h3 className="text-sm font-semibold tracking-wide text-white uppercase truncate">ACTIVE CHALLENGERS</h3>
                 </div>
-                <span className="text-xs font-mono text-muted">5 ONLINE</span>
+                <span className="text-[11px] font-mono text-zinc-400 shrink-0">5 ONLINE</span>
               </div>
 
-              <div className="challengers-list-scroll custom-scrollbar">
+              <div className="flex flex-col gap-2.5 overflow-y-auto custom-scrollbar flex-1">
                 {challengersList.map((coder, idx) => (
-                  <div key={idx} className="challenger-row">
-                    <div className="flex items-center gap-2.5">
-                      <div className="challenger-avatar">{coder.avatar}</div>
-                      <div>
-                        <span className="challenger-name">{coder.name}</span>
-                        <span className="challenger-meta">{coder.rank} • {coder.mmr} MMR ({coder.winRate} WR)</span>
+                  <div key={idx} className="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06] hover:border-amber-500/35 transition-colors">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                      <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-xs font-bold text-amber-400 shrink-0">
+                        {coder.avatar}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <span className="text-xs font-semibold text-white block truncate">{coder.name}</span>
+                        <span className="truncate text-xs text-zinc-400 block">{coder.rank} • {coder.mmr} MMR ({coder.winRate} WR)</span>
                       </div>
                     </div>
 
                     <button 
                       onClick={() => handleChallengePlayer(coder.name)}
-                      className="btn-challenge-chip"
+                      className="shrink-0 px-2.5 py-1 text-[11px] font-semibold rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black transition-all cursor-pointer"
                     >
                       ENGAGE
                     </button>
@@ -253,74 +255,72 @@ export default function Dashboard() {
 
           </div>
 
-          {/* CENTER 45%: Tactical Operations Dossier & Recommended Battles */}
-          <div className="workspace-column flex flex-col gap-4">
+          {/* CENTER 6 COLS: Tactical Operations Dossier & Recommended Battles */}
+          <div className="lg:col-span-6 flex flex-col gap-6">
             
             {/* Operational Briefing Hero Banner */}
-            <div className="cyber-panel p-6 operational-hero-banner relative overflow-hidden">
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-mono text-xs text-lime font-bold tracking-widest flex items-center gap-1.5">
-                  <Activity size={14} className="animate-pulse" />
+            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5 operational-hero-banner relative overflow-hidden">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="font-mono text-xs text-amber-400 font-semibold tracking-widest flex items-center gap-1.5">
+                  <Activity size={14} className="animate-pulse shrink-0" />
                   SECTOR PROTOCOL // KRONOS 04
                 </span>
-                <span className="text-[11px] font-mono text-muted">SEASON 4 ACTIVE</span>
+                <span className="text-[11px] font-mono text-zinc-400 shrink-0">SEASON 4 ACTIVE</span>
               </div>
 
-              <h2 className="font-header text-2xl font-extrabold text-white uppercase tracking-wide mb-2">
+              <h2 className="font-display text-2xl font-extrabold text-white uppercase tracking-tight mb-2.5">
                 HIGH-IMPACT ALGORITHMIC COMPETITION
               </h2>
 
-              <p className="text-xs text-secondary leading-relaxed max-w-xl mb-4">
+              <p className="text-sm text-zinc-400 leading-relaxed max-w-2xl mb-5">
                 Compete against rival engineers in sandboxed runtime challenges. Secure test cases with linear O(N) complexity to deal critical zone recoil damage.
               </p>
 
               <div className="flex items-center gap-3 flex-wrap">
                 <div className="info-chip">
-                  <Clock size={13} className="text-amber" />
+                  <Clock size={13} className="text-amber-400" />
                   <span>15:00 MAX RUNTIME</span>
                 </div>
                 <div className="info-chip">
-                  <ShieldCheck size={13} className="text-lime" />
+                  <ShieldCheck size={13} className="text-amber-400" />
                   <span>AES-256 SECURED</span>
                 </div>
                 <div className="info-chip">
-                  <Code2 size={13} className="text-cyan" />
+                  <Code2 size={13} className="text-amber-400" />
                   <span>JS / PY / C++</span>
                 </div>
               </div>
             </div>
 
             {/* Recommended Battle Missions */}
-            <div className="cyber-panel p-5 flex-1">
-              <div className="panel-header">
-                <div className="flex items-center gap-2">
-                  <Target size={16} className="text-cyan" />
-                  <h3 className="panel-title">RECOMMENDED BATTLE MISSIONS</h3>
+            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5 flex-1 flex flex-col">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2 min-w-0">
+                  <Target size={16} className="text-amber-400 shrink-0" />
+                  <h3 className="text-sm font-semibold tracking-wide text-white uppercase truncate">RECOMMENDED BATTLE MISSIONS</h3>
                 </div>
-                <button onClick={() => navigate('/theme')} className="text-xs text-lime font-mono hover:underline flex items-center gap-1">
+                <button onClick={() => navigate('/theme')} className="text-xs text-amber-400 font-medium hover:underline flex items-center gap-1 shrink-0 cursor-pointer">
                   <span>Explore Sectors</span>
                   <ChevronRight size={13} />
                 </button>
               </div>
 
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-3 flex-1 justify-between">
                 {recommendedChallenges.map((mission) => (
-                  <div key={mission.id} className="mission-item-card">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h4 className="mission-title">{mission.title}</h4>
-                        <span className="mission-tags">{mission.cat} • {mission.diff}</span>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <span className="mission-reward">{mission.reward}</span>
-                        <button
-                          onClick={() => navigate(`/arena?problemId=${mission.id}`)}
-                          className="btn-mission-battle"
-                        >
-                          <Swords size={13} />
-                          <span>Battle</span>
-                        </button>
-                      </div>
+                  <div key={mission.id} className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-amber-500/35 transition-colors flex items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <h4 className="text-sm font-semibold text-white truncate">{mission.title}</h4>
+                      <span className="font-mono text-xs text-zinc-400">{mission.cat} • {mission.diff}</span>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <span className="font-mono text-xs font-semibold text-amber-400">{mission.reward}</span>
+                      <button
+                        onClick={() => navigate(`/arena?problemId=${mission.id}`)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black text-xs font-semibold transition-all cursor-pointer"
+                      >
+                        <Swords size={13} />
+                        <span>Battle</span>
+                      </button>
                     </div>
                   </div>
                 ))}
@@ -329,33 +329,33 @@ export default function Dashboard() {
 
           </div>
 
-          {/* RIGHT 25%: Recent Match History & Ambient Audio */}
-          <div className="workspace-column flex flex-col gap-4">
+          {/* RIGHT 3 COLS: Recent Match History & Ambient Audio */}
+          <div className="lg:col-span-3 flex flex-col gap-6">
             
             {/* Recent Match History */}
-            <div className="cyber-panel p-5 flex-1 flex flex-col min-h-[300px]">
-              <div className="panel-header">
-                <div className="flex items-center gap-2">
-                  <BarChart2 size={16} className="text-lime" />
-                  <h3 className="panel-title">RECENT MATCH HISTORY</h3>
+            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5 flex-1 flex flex-col">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2 min-w-0">
+                  <BarChart2 size={16} className="text-amber-400 shrink-0" />
+                  <h3 className="text-sm font-semibold tracking-wide text-white uppercase truncate">RECENT MATCH HISTORY</h3>
                 </div>
-                <button onClick={() => navigate('/analytics')} className="text-xs text-muted font-mono hover:text-white">
+                <button onClick={() => navigate('/analytics')} className="text-xs text-zinc-400 hover:text-white shrink-0 cursor-pointer">
                   View All
                 </button>
               </div>
 
-              <div className="matches-list-scroll custom-scrollbar">
+              <div className="flex flex-col gap-2.5 overflow-y-auto custom-scrollbar flex-1">
                 {recentMatches.map((m) => (
-                  <div key={m.id} className="match-history-entry">
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="match-vs-name">vs @{m.vs}</span>
-                      <span className={`match-result-pill ${m.result.toLowerCase()}`}>
+                  <div key={m.id} className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="text-xs font-semibold text-white truncate">vs @{m.vs}</span>
+                      <span className={`match-result-pill shrink-0 ${m.result.toLowerCase()}`}>
                         {m.result} ({m.mmr})
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-[11px] font-mono text-muted">
-                      <span>{m.problem}</span>
-                      <span>{m.speed} • {m.time}</span>
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400">
+                      <span className="truncate">{m.problem}</span>
+                      <span className="shrink-0">{m.speed} • {m.time}</span>
                     </div>
                   </div>
                 ))}
@@ -363,23 +363,23 @@ export default function Dashboard() {
             </div>
 
             {/* Ambient War-Room Audio Strip */}
-            <div className="cyber-panel p-4 audio-panel-strip">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="equalizer-indicator">
+            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div className="equalizer-indicator shrink-0">
                     <span className={`eq-bar ${isPlayingMusic && !isMuted ? 'active' : ''}`} />
                     <span className={`eq-bar ${isPlayingMusic && !isMuted ? 'active' : ''}`} style={{ animationDelay: '0.2s' }} />
                     <span className={`eq-bar ${isPlayingMusic && !isMuted ? 'active' : ''}`} style={{ animationDelay: '0.4s' }} />
                   </div>
-                  <div>
-                    <span className="font-header font-bold text-xs text-white block truncate max-w-[180px]">
+                  <div className="min-w-0">
+                    <span className="text-xs font-semibold text-white block truncate">
                       {currentTrack.title}
                     </span>
-                    <span className="font-mono text-[10px] text-muted">TACTICAL AUDIO STREAM</span>
+                    <span className="font-mono text-[10px] text-zinc-400 block">TACTICAL AUDIO STREAM</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button 
                     onClick={() => setIsMuted(!isMuted)} 
                     className="audio-action-btn"
