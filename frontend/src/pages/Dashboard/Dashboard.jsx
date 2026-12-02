@@ -1,477 +1,494 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Play, 
-  Pause, 
-  Volume2, 
-  VolumeX, 
-  Settings, 
-  Crosshair, 
-  Swords, 
-  Activity, 
-  Clock, 
-  ShieldCheck, 
-  Terminal, 
-  ChevronDown, 
-  LogOut, 
-  BarChart2, 
-  UserPlus,
-  Copy, 
-  Check, 
-  X, 
-  Flame,
-  Trophy,
-  Zap,
-  Target,
+import { io } from 'socket.io-client';
+import {
+  Swords,
+  DoorOpen,
   Code2,
-  ChevronRight,
-  TrendingUp,
-  Award,
   Users,
-  Radio,
-  DoorOpen
+  History,
+  Copy,
+  Check,
+  X,
+  ArrowRight,
+  Plus
 } from 'lucide-react';
-import CommandHeader from '../../components/CommandHeader/CommandHeader';
-import SettingsModal from '../../components/SettingsModal/SettingsModal';
-import JoinMatchModal from '../../components/JoinMatchModal/JoinMatchModal';
-import { themeService } from '../../services/themeService';
-import { audioService } from '../../services/audioService';
 import { useAuth } from '../../context/AuthContext';
 import './Dashboard.css';
 
+const API_BASE = '';
+
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
-  const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
-  const [isPlayingMusic, setIsPlayingMusic] = useState(true);
-  const [isMuted, setIsMuted] = useState(false);
+  const { user } = useAuth();
 
-  // Invite modal states
+  const [isRoomModalOpen, setIsRoomModalOpen] = useState(false);
+
+  // Real data states
+  const [challenges, setChallenges] = useState([]);
+  const [loadingChallenges, setLoadingChallenges] = useState(true);
+  const [onlineDevelopers, setOnlineDevelopers] = useState([]);
+  const [recentMatches, setRecentMatches] = useState([]);
+  const [loadingMatches, setLoadingMatches] = useState(true);
+
+  // Room modal state
+  const [joinCode, setJoinCode] = useState('');
+  const [createdRoomCode, setCreatedRoomCode] = useState('');
   const [isCopied, setIsCopied] = useState(false);
-  const [inviteTarget, setInviteTarget] = useState('');
-  const [inviteSent, setInviteSent] = useState(false);
 
-  const currentTrack = {
-    title: "CYBER ARENA TELEMETRY // CYBER SYNTH (PORT 3001)",
-    duration: "2:45"
+  const currentUsername = user?.username || user?.name || user?.email?.split('@')[0] || '';
+
+  // 1. Fetch real challenges from backend
+  useEffect(() => {
+    let active = true;
+    const fetchChallenges = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/api/problems/all`);
+        if (res.ok) {
+          const data = await res.json();
+          if (active && data.success && Array.isArray(data.problems)) {
+            setChallenges(data.problems);
+          }
+        }
+      } catch (err) {
+        // Backend unreachable; keep empty state
+      } finally {
+        if (active) setLoadingChallenges(false);
+      }
+    };
+    fetchChallenges();
+    return () => { active = false; };
+  }, []);
+
+  // 2. Fetch real user match history from backend
+  useEffect(() => {
+    let active = true;
+    const fetchMatches = async () => {
+      try {
+        const res = await fetch(`${API_BASE}/api/user/matches`, {
+          credentials: 'include'
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (active && data.success && Array.isArray(data.matches)) {
+            setRecentMatches(data.matches);
+          }
+        }
+      } catch (err) {
+        // Backend unreachable; keep empty state
+      } finally {
+        if (active) setLoadingMatches(false);
+      }
+    };
+    fetchMatches();
+    return () => { active = false; };
+  }, []);
+
+  // 3. Connect to live presence socket
+  useEffect(() => {
+    if (!currentUsername) return;
+    let socket;
+    try {
+      socket = io(`${API_BASE}/battle`, {
+        withCredentials: true,
+        transports: ['websocket', 'polling']
+      });
+
+      socket.on('connect', () => {
+        socket.emit('lobby:presence', {
+          userId: user?._id || socket.id,
+          username: currentUsername,
+          avatar: user?.avatar
+        });
+      });
+
+      socket.on('lobby:online_users', (payload) => {
+        if (payload && Array.isArray(payload.users)) {
+          const others = payload.users.filter(
+            (u) => u.username !== currentUsername && u.socketId !== socket.id
+          );
+          setOnlineDevelopers(others);
+        }
+      });
+    } catch (err) {
+      // Socket connection failed; keep empty state
+    }
+
+    return () => {
+      if (socket) socket.disconnect();
+    };
+  }, [currentUsername, user?._id, user?.avatar]);
+
+  const handleQuickMatch = () => {
+    navigate('/arena?mode=quick');
   };
 
-  // Recommended Challenges list
-  const recommendedChallenges = [
-    { id: 'firewall-bypass', title: 'Perimeter Firewall Traversal', diff: 'Medium', reward: '+85 MMR', cat: 'Graph BFS' },
-    { id: 'quantum-lru', title: 'Quantum LRU Cache Buffer', diff: 'Hard', reward: '+140 MMR', cat: 'Data Structure' },
-    { id: 'subnet-sync', title: 'Subnet Packet Delay Time', diff: 'Medium', reward: '+90 MMR', cat: 'Dijkstra' }
-  ];
-
-  // Recent Match History
-  const recentMatches = [
-    { id: 1, vs: 'NEO_GHOST', result: 'VICTORY', mmr: '+45', problem: 'Two Sum Perimeter', time: '12m ago', speed: '0.04ms' },
-    { id: 2, vs: 'VEX_HUNTER', result: 'VICTORY', mmr: '+40', problem: 'Valid Sockets Sequence', time: '1h ago', speed: '0.08ms' },
-    { id: 3, vs: 'CYBER_REAPER', result: 'DEFEAT', mmr: '-20', problem: 'Subnet Delay Time', time: '4h ago', speed: '1.42ms' },
-    { id: 4, vs: 'BYTE_MUMMY', result: 'VICTORY', mmr: '+50', problem: 'Trapping Water Grid', time: '1d ago', speed: '0.06ms' }
-  ];
-
-  // Active Challengers Board
-  const challengersList = [
-    { name: "NEO_GHOST", rank: "ACE 5★", mmr: "3,920", winRate: "78%", avatar: "NG" },
-    { name: "VEX_HUNTER", rank: "CONQUEROR", mmr: "4,150", winRate: "84%", avatar: "VH" },
-    { name: "CYBER_REAPER", rank: "ACE", mmr: "3,680", winRate: "71%", avatar: "CR" },
-    { name: "BYTE_MUMMY", rank: "CROWN I", mmr: "3,410", winRate: "65%", avatar: "BM" },
-    { name: "KODER_SAGE", rank: "CONQUEROR", mmr: "4,020", winRate: "82%", avatar: "KS" }
-  ];
-
-  const handleChallengePlayer = (playerName) => {
-    try { audioService.playBeep(950, 0.06, 'triangle'); } catch (e) {}
-    navigate(`/arena?target=${encodeURIComponent(playerName)}`);
+  const handleCreateRoomCode = () => {
+    const code = `CB-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+    setCreatedRoomCode(code);
   };
 
-  const handleCopyRoomLink = () => {
-    try { audioService.playBeep(900, 0.04, 'sine'); } catch (e) {}
-    const link = `https://codebattle.io/room/ROOM-8921`;
+  const handleCopyInviteLink = () => {
+    if (!createdRoomCode) return;
+    const link = `${window.location.origin}/arena?roomId=${createdRoomCode}`;
     navigator.clipboard.writeText(link);
     setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2500);
+    setTimeout(() => setIsCopied(false), 2000);
   };
 
-  const handleSendDispatch = (e) => {
+  const handleJoinRoomSubmit = (e) => {
     e.preventDefault();
-    if (!inviteTarget.trim()) return;
-    try { audioService.playBeep(950, 0.06, 'triangle'); } catch (e) {}
-    setInviteSent(true);
-    setTimeout(() => {
-      setInviteSent(false);
-      setInviteTarget('');
-      setIsInviteModalOpen(false);
-    }, 1800);
+    const trimmed = joinCode.trim();
+    if (!trimmed) return;
+    setIsRoomModalOpen(false);
+    navigate(`/arena?roomId=${encodeURIComponent(trimmed)}`);
   };
 
-  const username = user?.username || 'GHOST_OPERATOR';
-  const rank = user?.rank || 'CONQUEROR TIER';
-  const mmr = user?.stats?.mmr || '3,850';
-  const winRate = user?.stats?.winRate || '82%';
-  const streak = user?.stats?.streak || '7 WIN STREAK';
+  const getDifficultyBadgeClass = (diff) => {
+    const d = (diff || '').toLowerCase();
+    if (d === 'easy') return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25';
+    if (d === 'hard') return 'bg-rose-500/10 text-rose-400 border-rose-500/25';
+    return 'bg-amber-500/10 text-amber-400 border-amber-500/25';
+  };
 
   return (
-    <div className="cyber-dashboard-viewport">
-      {/* Shared Command Header Navigation */}
-      <CommandHeader onOpenSettings={() => setIsSettingsOpen(true)} />
+    <div className="flex-1 bg-[#050507] text-zinc-100 flex flex-col">
+      <main className="w-full max-w-6xl mx-auto px-6 py-8 flex flex-col gap-6">
+        {/* ================= ZONE 1: PRIMARY ACTION HERO CARD ================= */}
+        <section className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-6 md:p-8 relative overflow-hidden">
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse 60% 70% at 85% 20%, rgba(245, 158, 11, 0.12), transparent 70%)'
+            }}
+          />
 
-      {/* Main Dashboard Layout Grid */}
-      <main className="w-full max-w-[1440px] mx-auto px-6 py-6 flex flex-col gap-6">
-        
-        {/* ================= TOP STATS OVERVIEW CARDS ================= */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {/* Card 1: Rank & Division */}
-          <div className="bg-[#0B0C10] border border-white/[0.08] hover:border-amber-500/35 rounded-2xl p-5 flex items-center gap-4 transition-colors">
-            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
-              <Trophy size={18} />
+          <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div className="max-w-xl">
+              <h1 className="font-display text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2">
+                Coding Arena
+              </h1>
+              <p className="text-sm text-zinc-400 leading-relaxed">
+                Start an instant 1v1 algorithmic duel or create a private room with a shareable invite link.
+              </p>
             </div>
-            <div className="min-w-0">
-              <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-400 uppercase block">SEASON TIER</span>
-              <span className="font-display text-lg font-extrabold text-amber-400 leading-tight block truncate">{rank}</span>
-              <span className="text-xs text-zinc-400 block">Top 1.2% Globally</span>
-            </div>
-          </div>
 
-          {/* Card 2: Rating MMR */}
-          <div className="bg-[#0B0C10] border border-white/[0.08] hover:border-amber-500/35 rounded-2xl p-5 flex items-center gap-4 transition-colors">
-            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
-              <Zap size={18} />
-            </div>
-            <div className="min-w-0">
-              <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-400 uppercase block">RATING TELEMETRY</span>
-              <span className="font-display text-lg font-extrabold text-white leading-tight block truncate">{mmr} MMR</span>
-              <span className="text-xs text-zinc-400 block">+120 MMR This Week</span>
-            </div>
-          </div>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <button
+                onClick={handleQuickMatch}
+                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-all cursor-pointer bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-lg shadow-amber-500/20 hover:brightness-110"
+              >
+                <Swords size={16} className="shrink-0" />
+                <span>Quick 1v1 Match</span>
+              </button>
 
-          {/* Card 3: Win Rate & Streak */}
-          <div className="bg-[#0B0C10] border border-white/[0.08] hover:border-amber-500/35 rounded-2xl p-5 flex items-center gap-4 transition-colors">
-            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
-              <TrendingUp size={18} />
-            </div>
-            <div className="min-w-0">
-              <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-400 uppercase block">WIN RATE &amp; STREAK</span>
-              <span className="font-display text-lg font-extrabold text-amber-400 leading-tight block truncate">{winRate} <span className="font-sans text-xs font-semibold text-zinc-300">({streak})</span></span>
-              <span className="text-xs text-zinc-400 block">48 Battles Completed</span>
-            </div>
-          </div>
-
-          {/* Card 4: Clan Affiliation */}
-          <div className="bg-[#0B0C10] border border-white/[0.08] hover:border-amber-500/35 rounded-2xl p-5 flex items-center gap-4 transition-colors">
-            <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
-              <Users size={18} />
-            </div>
-            <div className="min-w-0">
-              <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-400 uppercase block">TACTICAL SQUAD</span>
-              <span className="font-display text-lg font-extrabold text-white leading-tight block truncate">TASK FORCE 141</span>
-              <span className="text-xs text-zinc-400 block">Rank #01 Asia-South</span>
+              <button
+                onClick={() => {
+                  setCreatedRoomCode('');
+                  setJoinCode('');
+                  setIsRoomModalOpen(true);
+                }}
+                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl font-semibold text-xs tracking-wider uppercase transition-all cursor-pointer bg-white/[0.04] border border-white/10 text-zinc-100 hover:border-amber-500/40 hover:bg-white/[0.07]"
+              >
+                <DoorOpen size={16} className="text-amber-400 shrink-0" />
+                <span>Create / Join Room</span>
+              </button>
             </div>
           </div>
         </section>
 
-        {/* ================= 3-COLUMN WORKSPACE ================= */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          
-          {/* LEFT 3 COLS: Quick Match Launch & Active Challengers */}
-          <div className="lg:col-span-3 flex flex-col gap-6">
-            
-            {/* Quick Match Launch Panel */}
-            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <Swords size={16} className="text-amber-400 shrink-0" />
-                  <h3 className="text-sm font-semibold tracking-wide text-white uppercase truncate">DUEL DEPLOYMENT</h3>
-                </div>
-                <span className="shrink-0 font-mono text-[10px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-md">QUEUES OPEN</span>
+        {/* ================= ZONE 2: 2-COLUMN WORKSPACE ================= */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* LEFT (7 cols): Select a Challenge */}
+          <div className="lg:col-span-7 bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <div className="flex items-center gap-2">
+                <Code2 size={17} className="text-amber-400 shrink-0" />
+                <h2 className="text-sm font-semibold text-white tracking-wide uppercase">
+                  Select a Challenge
+                </h2>
               </div>
-
-              <p className="text-xs text-zinc-400 mb-4 leading-relaxed">
-                Launch an instant 1v1 algorithmic duel or dispatch custom room invites to rival coders.
-              </p>
-
-              <div className="flex flex-col gap-2.5">
-                <button
-                  onClick={() => navigate('/arena')}
-                  className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-all cursor-pointer bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-lg shadow-amber-500/20 hover:brightness-110"
-                >
-                  <Swords size={15} className="shrink-0" />
-                  <span>START 1V1 DUEL ARENA</span>
-                </button>
-
-                <button
-                  onClick={() => navigate('/rooms')}
-                  className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-semibold text-xs tracking-wider uppercase transition-all cursor-pointer bg-white/[0.04] border border-white/10 text-zinc-100 hover:border-amber-500/40 hover:bg-white/[0.07]"
-                >
-                  <DoorOpen size={15} className="text-amber-400 shrink-0" />
-                  <span>CUSTOM ROOM LOBBY</span>
-                </button>
-
-                <button
-                  onClick={() => setIsInviteModalOpen(true)}
-                  className="w-full flex items-center justify-center gap-2.5 px-4 py-3.5 rounded-xl font-semibold text-xs tracking-wider uppercase transition-all cursor-pointer bg-transparent border border-white/10 text-zinc-300 hover:text-white hover:border-white/25"
-                >
-                  <UserPlus size={15} className="shrink-0" />
-                  <span>Dispatch Target Invite</span>
-                </button>
-              </div>
+              <span className="font-mono text-xs text-zinc-400">
+                {challenges.length} available
+              </span>
             </div>
 
-            {/* Active Challengers Roster */}
-            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5 flex-1 flex flex-col">
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-2 min-w-0">
-                  <Crosshair size={16} className="text-amber-400 shrink-0" />
-                  <h3 className="text-sm font-semibold tracking-wide text-white uppercase truncate">ACTIVE CHALLENGERS</h3>
-                </div>
-                <span className="text-[11px] font-mono text-zinc-400 shrink-0">5 ONLINE</span>
+            {loadingChallenges ? (
+              <div className="py-12 text-center text-xs font-mono text-zinc-500">
+                Loading challenges...
               </div>
-
-              <div className="flex flex-col gap-2.5 overflow-y-auto custom-scrollbar flex-1">
-                {challengersList.map((coder, idx) => (
-                  <div key={idx} className="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06] hover:border-amber-500/35 transition-colors">
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-xs font-bold text-amber-400 shrink-0">
-                        {coder.avatar}
+            ) : challenges.length === 0 ? (
+              <div className="py-12 px-4 text-center rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                <p className="text-sm text-zinc-300 font-medium mb-1">
+                  No challenges available
+                </p>
+                <p className="text-xs text-zinc-500">
+                  Connect the backend database or seed problems to browse challenges here.
+                </p>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                {challenges.map((problem) => (
+                  <div
+                    key={problem._id || problem.id}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-amber-500/35 transition-colors"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2.5 flex-wrap mb-1">
+                        <h3 className="text-sm font-semibold text-white truncate">
+                          {problem.title}
+                        </h3>
+                        <span
+                          className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${getDifficultyBadgeClass(
+                            problem.difficulty
+                          )}`}
+                        >
+                          {problem.difficulty || 'Medium'}
+                        </span>
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <span className="text-xs font-semibold text-white block truncate">{coder.name}</span>
-                        <span className="truncate text-xs text-zinc-400 block">{coder.rank} • {coder.mmr} MMR ({coder.winRate} WR)</span>
+
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        {['JS', 'Python', 'C++'].map((lang) => (
+                          <span
+                            key={lang}
+                            className="font-mono text-[10px] text-zinc-400 bg-white/[0.04] border border-white/[0.06] px-1.5 py-0.5 rounded"
+                          >
+                            {lang}
+                          </span>
+                        ))}
+                        {Array.isArray(problem.tags) && problem.tags.length > 0 && (
+                          <span className="text-[11px] text-zinc-500 ml-1 truncate">
+                            {problem.tags.slice(0, 2).join(' • ')}
+                          </span>
+                        )}
                       </div>
                     </div>
 
-                    <button 
-                      onClick={() => handleChallengePlayer(coder.name)}
-                      className="shrink-0 px-2.5 py-1 text-[11px] font-semibold rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black transition-all cursor-pointer"
+                    <button
+                      onClick={() => navigate(`/arena?problemId=${problem._id || problem.id}`)}
+                      className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black text-xs font-semibold transition-all cursor-pointer"
                     >
-                      ENGAGE
+                      <span>Start</span>
+                      <ArrowRight size={13} />
                     </button>
                   </div>
                 ))}
               </div>
-            </div>
-
+            )}
           </div>
 
-          {/* CENTER 6 COLS: Tactical Operations Dossier & Recommended Battles */}
-          <div className="lg:col-span-6 flex flex-col gap-6">
-            
-            {/* Operational Briefing Hero Banner */}
-            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5 operational-hero-banner relative overflow-hidden">
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="font-mono text-xs text-amber-400 font-semibold tracking-widest flex items-center gap-1.5">
-                  <Activity size={14} className="animate-pulse shrink-0" />
-                  SECTOR PROTOCOL // KRONOS 04
-                </span>
-                <span className="text-[11px] font-mono text-zinc-400 shrink-0">SEASON 4 ACTIVE</span>
-              </div>
-
-              <h2 className="font-display text-2xl font-extrabold text-white uppercase tracking-tight mb-2.5">
-                HIGH-IMPACT ALGORITHMIC COMPETITION
-              </h2>
-
-              <p className="text-sm text-zinc-400 leading-relaxed max-w-2xl mb-5">
-                Compete against rival engineers in sandboxed runtime challenges. Secure test cases with linear O(N) complexity to deal critical zone recoil damage.
-              </p>
-
-              <div className="flex items-center gap-3 flex-wrap">
-                <div className="info-chip">
-                  <Clock size={13} className="text-amber-400" />
-                  <span>15:00 MAX RUNTIME</span>
-                </div>
-                <div className="info-chip">
-                  <ShieldCheck size={13} className="text-amber-400" />
-                  <span>AES-256 SECURED</span>
-                </div>
-                <div className="info-chip">
-                  <Code2 size={13} className="text-amber-400" />
-                  <span>JS / PY / C++</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Recommended Battle Missions */}
-            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5 flex-1 flex flex-col">
+          {/* RIGHT (5 cols): Online Developers & Your Recent Matches */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            {/* Online Developers */}
+            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
               <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-2 min-w-0">
-                  <Target size={16} className="text-amber-400 shrink-0" />
-                  <h3 className="text-sm font-semibold tracking-wide text-white uppercase truncate">RECOMMENDED BATTLE MISSIONS</h3>
+                <div className="flex items-center gap-2">
+                  <Users size={17} className="text-amber-400 shrink-0" />
+                  <h2 className="text-sm font-semibold text-white tracking-wide uppercase">
+                    Online Developers
+                  </h2>
                 </div>
-                <button onClick={() => navigate('/theme')} className="text-xs text-amber-400 font-medium hover:underline flex items-center gap-1 shrink-0 cursor-pointer">
-                  <span>Explore Sectors</span>
-                  <ChevronRight size={13} />
-                </button>
+                <span className="font-mono text-xs text-zinc-400">
+                  {onlineDevelopers.length} online
+                </span>
               </div>
 
-              <div className="flex flex-col gap-3 flex-1 justify-between">
-                {recommendedChallenges.map((mission) => (
-                  <div key={mission.id} className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-amber-500/35 transition-colors flex items-center justify-between gap-4">
-                    <div className="min-w-0">
-                      <h4 className="text-sm font-semibold text-white truncate">{mission.title}</h4>
-                      <span className="font-mono text-xs text-zinc-400">{mission.cat} • {mission.diff}</span>
-                    </div>
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span className="font-mono text-xs font-semibold text-amber-400">{mission.reward}</span>
+              {onlineDevelopers.length === 0 ? (
+                <div className="py-6 px-4 text-center rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                  <p className="text-xs text-zinc-400">
+                    No other developers online right now
+                  </p>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2.5 max-h-60 overflow-y-auto custom-scrollbar">
+                  {onlineDevelopers.map((dev) => (
+                    <div
+                      key={dev.socketId || dev.userId}
+                      className="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06]"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                        <img
+                          src={dev.avatar}
+                          alt={dev.username}
+                          className="w-7 h-7 rounded-full bg-zinc-900 border border-white/10 shrink-0"
+                        />
+                        <span className="text-xs font-semibold text-white truncate">
+                          {dev.username}
+                        </span>
+                      </div>
                       <button
-                        onClick={() => navigate(`/arena?problemId=${mission.id}`)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black text-xs font-semibold transition-all cursor-pointer"
+                        onClick={() =>
+                          navigate(`/arena?target=${encodeURIComponent(dev.username)}`)
+                        }
+                        className="shrink-0 px-2.5 py-1 text-[11px] font-semibold rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black transition-all cursor-pointer"
                       >
-                        <Swords size={13} />
-                        <span>Battle</span>
+                        Challenge
                       </button>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-          </div>
-
-          {/* RIGHT 3 COLS: Recent Match History & Ambient Audio */}
-          <div className="lg:col-span-3 flex flex-col gap-6">
-            
-            {/* Recent Match History */}
-            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5 flex-1 flex flex-col">
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex items-center gap-2 min-w-0">
-                  <BarChart2 size={16} className="text-amber-400 shrink-0" />
-                  <h3 className="text-sm font-semibold tracking-wide text-white uppercase truncate">RECENT MATCH HISTORY</h3>
+                  ))}
                 </div>
-                <button onClick={() => navigate('/analytics')} className="text-xs text-zinc-400 hover:text-white shrink-0 cursor-pointer">
-                  View All
-                </button>
-              </div>
-
-              <div className="flex flex-col gap-2.5 overflow-y-auto custom-scrollbar flex-1">
-                {recentMatches.map((m) => (
-                  <div key={m.id} className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]">
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-xs font-semibold text-white truncate">vs @{m.vs}</span>
-                      <span className={`match-result-pill shrink-0 ${m.result.toLowerCase()}`}>
-                        {m.result} ({m.mmr})
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-400">
-                      <span className="truncate">{m.problem}</span>
-                      <span className="shrink-0">{m.speed} • {m.time}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              )}
             </div>
 
-            {/* Ambient War-Room Audio Strip */}
+            {/* Your Recent Matches */}
             <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div className="equalizer-indicator shrink-0">
-                    <span className={`eq-bar ${isPlayingMusic && !isMuted ? 'active' : ''}`} />
-                    <span className={`eq-bar ${isPlayingMusic && !isMuted ? 'active' : ''}`} style={{ animationDelay: '0.2s' }} />
-                    <span className={`eq-bar ${isPlayingMusic && !isMuted ? 'active' : ''}`} style={{ animationDelay: '0.4s' }} />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-xs font-semibold text-white block truncate">
-                      {currentTrack.title}
-                    </span>
-                    <span className="font-mono text-[10px] text-zinc-400 block">TACTICAL AUDIO STREAM</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <button 
-                    onClick={() => setIsMuted(!isMuted)} 
-                    className="audio-action-btn"
-                    title={isMuted ? "Unmute" : "Mute"}
-                  >
-                    {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
-                  </button>
-                  
-                  <button 
-                    onClick={() => setIsPlayingMusic(!isPlayingMusic)} 
-                    className="audio-action-btn"
-                    title={isPlayingMusic ? "Pause" : "Play"}
-                  >
-                    {isPlayingMusic ? <Pause size={14} /> : <Play size={14} />}
-                  </button>
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="flex items-center gap-2">
+                  <History size={17} className="text-amber-400 shrink-0" />
+                  <h2 className="text-sm font-semibold text-white tracking-wide uppercase">
+                    Your Recent Matches
+                  </h2>
                 </div>
               </div>
+
+              {loadingMatches ? (
+                <div className="py-6 text-center text-xs font-mono text-zinc-500">
+                  Loading match history...
+                </div>
+              ) : recentMatches.length === 0 ? (
+                <div className="py-6 px-4 text-center rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    No recent matches yet — start a 1v1 duel or create a room to record your first match
+                  </p>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2.5 max-h-64 overflow-y-auto custom-scrollbar">
+                  {recentMatches.map((match) => {
+                    const isWinner =
+                      user?._id &&
+                      match.winnerId &&
+                      String(match.winnerId) === String(user._id);
+                    const problemTitle = match.problemId?.title || 'Algorithmic Duel';
+                    return (
+                      <div
+                        key={match._id}
+                        className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.06]"
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="text-xs font-semibold text-white truncate">
+                            {problemTitle}
+                          </span>
+                          <span
+                            className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded ${
+                              isWinner
+                                ? 'bg-emerald-500/15 text-emerald-400'
+                                : 'bg-zinc-800 text-zinc-300'
+                            }`}
+                          >
+                            {match.status === 'COMPLETED'
+                              ? isWinner
+                                ? 'WIN'
+                                : 'COMPLETED'
+                              : match.status || 'RECORDED'}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[11px] text-zinc-500">
+                          {match.mode || '1v1'} •{' '}
+                          {match.createdAt
+                            ? new Date(match.createdAt).toLocaleDateString()
+                            : ''}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
-
           </div>
-
         </section>
-
       </main>
 
-      {/* TACTICAL MATCH DISPATCH MODAL */}
-      {isInviteModalOpen && (
-        <div className="modal-backdrop-overlay" onClick={() => setIsInviteModalOpen(false)}>
-          <div className="tactical-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header-row">
-              <div className="flex items-center gap-2">
-                <UserPlus size={18} className="text-lime" />
-                <h3 className="modal-title">DISPATCH MATCH CHALLENGE</h3>
-              </div>
-              <button onClick={() => setIsInviteModalOpen(false)} className="modal-close-btn">
-                <X size={16} />
+      {/* ================= CREATE / JOIN ROOM MODAL ================= */}
+      {isRoomModalOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setIsRoomModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-md bg-[#0B0C10] border border-white/10 rounded-2xl p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-5">
+              <h3 className="text-base font-semibold text-white">Create or Join a Room</h3>
+              <button
+                onClick={() => setIsRoomModalOpen(false)}
+                className="text-zinc-400 hover:text-white cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X size={18} />
               </button>
             </div>
 
-            <div className="flex flex-col gap-4 mt-3">
-              <div>
-                <label className="text-xs font-mono text-muted uppercase block mb-1.5">Direct Arena Room Link:</label>
-                <div className="flex gap-2">
-                  <input 
-                    type="text" 
-                    readOnly 
-                    value="https://codebattle.io/room/ROOM-8921" 
-                    className="input-cyber-search flex-1"
-                  />
-                  <button 
-                    onClick={handleCopyRoomLink}
-                    className="btn-cyber-primary"
-                  >
-                    {isCopied ? <Check size={14} /> : <Copy size={14} />}
-                    <span>{isCopied ? 'COPIED' : 'COPY'}</span>
-                  </button>
-                </div>
-              </div>
+            {/* Create Private Room */}
+            <div className="mb-6 pb-6 border-b border-white/[0.08]">
+              <p className="text-xs text-zinc-400 mb-3">
+                Generate a private room code and share the invite link with a friend.
+              </p>
 
-              <form onSubmit={handleSendDispatch}>
-                <label className="text-xs font-mono text-muted uppercase block mb-1.5">Target GitHub Handle / Callsign:</label>
-                <div className="flex gap-2">
-                  <input 
-                    type="text"
-                    placeholder="e.g. @octocat or NEO_GHOST"
-                    value={inviteTarget}
-                    onChange={(e) => setInviteTarget(e.target.value)}
-                    className="input-cyber-search flex-1"
-                  />
-                  <button 
-                    type="submit"
-                    className="btn-cyber-primary"
+              {!createdRoomCode ? (
+                <button
+                  onClick={handleCreateRoomCode}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold text-xs uppercase tracking-wider cursor-pointer hover:brightness-110 transition-all"
+                >
+                  <Plus size={15} />
+                  <span>Create Private Room</span>
+                </button>
+              ) : (
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      readOnly
+                      value={`${window.location.origin}/arena?roomId=${createdRoomCode}`}
+                      className="flex-1 bg-black/50 border border-white/10 rounded-lg px-3 py-2 text-xs font-mono text-zinc-200"
+                    />
+                    <button
+                      onClick={handleCopyInviteLink}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white cursor-pointer"
+                    >
+                      {isCopied ? <Check size={14} className="text-amber-400" /> : <Copy size={14} />}
+                      <span>{isCopied ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setIsRoomModalOpen(false);
+                      navigate(`/arena?roomId=${createdRoomCode}`);
+                    }}
+                    className="w-full py-2.5 rounded-xl bg-amber-500 text-black font-bold text-xs uppercase tracking-wider cursor-pointer hover:brightness-110"
                   >
-                    <span>{inviteSent ? 'SENT!' : 'DISPATCH'}</span>
+                    Enter Room ({createdRoomCode})
                   </button>
                 </div>
-              </form>
+              )}
             </div>
+
+            {/* Join Existing Room */}
+            <form onSubmit={handleJoinRoomSubmit}>
+              <label className="text-xs font-medium text-zinc-300 block mb-2">
+                Have a room code? Paste it below:
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="e.g. CB-8X92A"
+                  value={joinCode}
+                  onChange={(e) => setJoinCode(e.target.value)}
+                  className="flex-1 bg-black/50 border border-white/10 focus:border-amber-500/50 outline-none rounded-lg px-3 py-2 text-xs font-mono text-white"
+                />
+                <button
+                  type="submit"
+                  className="px-4 py-2 rounded-lg bg-white/[0.06] border border-white/15 hover:border-amber-500/40 text-xs font-semibold text-white cursor-pointer"
+                >
+                  Join
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
 
-      {/* Modals */}
-      <SettingsModal 
-        isOpen={isSettingsOpen} 
-        onClose={() => setIsSettingsOpen(false)} 
-      />
-
-      <JoinMatchModal 
-        isOpen={isJoinModalOpen}
-        onClose={() => setIsJoinModalOpen(false)}
-      />
     </div>
   );
 }

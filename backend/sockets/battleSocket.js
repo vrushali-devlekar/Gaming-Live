@@ -13,14 +13,40 @@ const matchQueues = {
 // Active room state tracking
 const activeRooms = new Map();
 
+// Live online developers in lobby
+const onlineDevelopers = new Map();
+
 function initBattleSocket(io) {
   const battleNamespace = io.of('/battle');
+
+  const broadcastOnlineDevelopers = () => {
+    const list = Array.from(onlineDevelopers.values());
+    battleNamespace.emit('lobby:online_users', { users: list });
+  };
 
   battleNamespace.on('connection', (socket) => {
     console.log(`⚡ Battle Socket client connected: ${socket.id}`);
 
     let currentRoomId = null;
     let currentUser = null;
+
+    socket.on('lobby:presence', (userData) => {
+      if (!userData?.username) return;
+      onlineDevelopers.set(socket.id, {
+        socketId: socket.id,
+        userId: userData.userId || socket.id,
+        username: userData.username,
+        avatar: userData.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${userData.username}`
+      });
+      broadcastOnlineDevelopers();
+    });
+
+    socket.on('disconnect', () => {
+      if (onlineDevelopers.has(socket.id)) {
+        onlineDevelopers.delete(socket.id);
+        broadcastOnlineDevelopers();
+      }
+    });
 
     /**
      * Event: arena:send_message

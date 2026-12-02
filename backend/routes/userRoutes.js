@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const https = require('https');
 const User = require('../models/User');
+const Match = require('../models/Match');
 
 // GET /api/user/profile - Fetch current dynamic user profile & stats
 router.get('/profile', async (req, res) => {
@@ -265,6 +266,57 @@ router.get(['/github-preview', '/users/github-preview'], async (req, res) => {
   } catch (error) {
     console.error('Error fetching GitHub profile:', error);
     res.status(500).json({ success: false, message: 'Server error fetching GitHub profile preview' });
+  }
+});
+
+// GET /api/user/matches - Fetch real recent matches for the authenticated user
+router.get('/matches', async (req, res) => {
+  try {
+    if (!req.user || !req.user._id) {
+      return res.json({ success: true, matches: [] });
+    }
+
+    const matches = await Match.find({ 'players.userId': req.user._id })
+      .populate('problemId', 'title difficulty')
+      .sort({ createdAt: -1 })
+      .limit(10)
+      .lean();
+
+    res.json({ success: true, matches });
+  } catch (error) {
+    console.error('Error fetching user matches:', error);
+    res.json({ success: true, matches: [] });
+  }
+});
+
+// GET /api/user/solved - Fetch problem IDs solved by the authenticated user
+router.get('/solved', async (req, res) => {
+  try {
+    if (!req.user || !req.user._id) {
+      return res.json({ success: true, solvedIds: [] });
+    }
+
+    const matches = await Match.find({
+      $or: [
+        { winnerId: req.user._id },
+        { players: { $elemMatch: { userId: req.user._id, isFinished: true } } }
+      ]
+    })
+      .select('problemId')
+      .lean();
+
+    const solvedIds = Array.from(
+      new Set(
+        matches
+          .map((m) => (m.problemId ? String(m.problemId) : null))
+          .filter(Boolean)
+      )
+    );
+
+    res.json({ success: true, solvedIds });
+  } catch (error) {
+    console.error('Error fetching solved problems:', error);
+    res.json({ success: true, solvedIds: [] });
   }
 });
 

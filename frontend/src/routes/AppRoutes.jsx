@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider } from '../context/AuthContext';
 import ProtectedRoute from './ProtectedRoute';
 import Dashboard from '../pages/Dashboard/Dashboard';
+import Challenges from '../pages/Challenges/Challenges';
+import Leaderboard from '../pages/Leaderboard/Leaderboard';
 import Stream from '../pages/Stream/Stream';
 import RoomLobby from '../pages/RoomLobby/RoomLobby';
 import Arena from '../pages/Arena/Arena';
@@ -13,6 +15,7 @@ import Login from '../pages/Login/Login';
 import Inventory from '../pages/Inventory/Inventory';
 import Result from '../pages/Result/Result';
 import Clan from '../pages/Clan/Clan';
+import AppLayout from '../components/AppLayout';
 
 export default function AppRoutes() {
   return (
@@ -25,25 +28,19 @@ export default function AppRoutes() {
           {/* Authentication Login page */}
           <Route path="/login" element={<Login />} />
 
-          {/* Protected Gaming theme dashboard lobby */}
-          <Route 
-            path="/lobby" 
+          {/* Shared Navbar Layout for Core App Routes */}
+          <Route
             element={
               <ProtectedRoute>
-                <Dashboard />
+                <AppLayout />
               </ProtectedRoute>
-            } 
-          />
-          
-          {/* Protected Custom Room Lobby page */}
-          <Route 
-            path="/rooms" 
-            element={
-              <ProtectedRoute>
-                <RoomLobby />
-              </ProtectedRoute>
-            } 
-          />
+            }
+          >
+            <Route path="/lobby" element={<Dashboard />} />
+            <Route path="/challenges" element={<Challenges />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route path="/rooms" element={<RoomLobby />} />
+          </Route>
           
           {/* Live stream section */}
           <Route path="/stream" element={<Stream />} />

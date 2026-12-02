@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ShieldAlert, CheckCircle, Users, Lock, Unlock, Wifi, Plus, RefreshCw, Swords, DoorOpen, Radio } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import CommandHeader from '../../components/CommandHeader/CommandHeader';
 import RoomCreate from '../../components/RoomCreate/RoomCreate';
-import SettingsModal from '../../components/SettingsModal/SettingsModal';
 import { useAuth } from '../../context/AuthContext';
 import './RoomLobby.css';
 
 export default function RoomLobby() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [alert, setAlert] = useState(null);
 
@@ -56,9 +53,6 @@ export default function RoomLobby() {
 
   return (
     <div className="cyber-room-lobby-viewport">
-      {/* Shared Command Header */}
-      <CommandHeader onOpenSettings={() => setIsSettingsOpen(true)} />
-
       {/* Main 2-Column Split Grid */}
       <main className="room-lobby-main">
         
@@ -148,11 +142,6 @@ export default function RoomLobby() {
         />
       )}
 
-      {/* Settings Modal */}
-      <SettingsModal 
-        isOpen={isSettingsOpen} 
-        onClose={() => setIsSettingsOpen(false)} 
-      />
     </div>
   );
 }

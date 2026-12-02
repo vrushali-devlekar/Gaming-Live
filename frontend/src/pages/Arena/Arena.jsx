@@ -95,7 +95,7 @@ export default function Arena() {
 
   // Fetch Problems list from backend on mount
   useEffect(() => {
-    fetch('http://localhost:3001/api/problems/all')
+    fetch('/api/problems/all')
       .then((res) => res.json())
       .then((data) => {
         if (data.success && data.problems && data.problems.length > 0) {
@@ -122,7 +122,7 @@ export default function Arena() {
 
   // Initialize Socket.io Connection & Match URL handler
   useEffect(() => {
-    const newSocket = io('http://localhost:3001/battle', {
+    const newSocket = io('/battle', {
       transports: ['websocket', 'polling'],
       withCredentials: true
     });
@@ -212,7 +212,7 @@ export default function Arena() {
 
     try {
       const response = await fetch(
-        `http://localhost:3001/api/users/github-preview?identifier=${encodeURIComponent(githubInput.trim())}`
+        `/api/users/github-preview?identifier=${encodeURIComponent(githubInput.trim())}`
       );
       const data = await response.json();
       setIsSearchingGithub(false);

@@ -15,13 +15,10 @@ import {
   ChevronRight,
   Sparkles
 } from 'lucide-react';
-import CommandHeader from '../../components/CommandHeader/CommandHeader';
-import SettingsModal from '../../components/SettingsModal/SettingsModal';
 import './Clan.css';
 
 export default function Clan() {
   const navigate = useNavigate();
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('squad');
 
   const squadTasks = [
@@ -40,9 +37,6 @@ export default function Clan() {
 
   return (
     <div className="cyber-clan-viewport">
-      {/* Top Command Bar */}
-      <CommandHeader onOpenSettings={() => setIsSettingsOpen(true)} />
-
       {/* Main Content Area */}
       <main className="clan-main-content">
         
@@ -259,10 +253,6 @@ export default function Clan() {
 
       </main>
 
-      <SettingsModal 
-        isOpen={isSettingsOpen} 
-        onClose={() => setIsSettingsOpen(false)} 
-      />
     </div>
   );
 }
