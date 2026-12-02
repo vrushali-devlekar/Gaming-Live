@@ -102,7 +102,7 @@ export default function Challenges() {
     const d = (diff || '').toLowerCase();
     if (d === 'easy') return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25';
     if (d === 'hard') return 'bg-rose-500/10 text-rose-400 border-rose-500/25';
-    return 'bg-amber-500/10 text-amber-400 border-amber-500/25';
+    return 'bg-[#ff6b1a]/10 text-[#ff6b1a] border-[#ff6b1a]/30';
   };
 
   return (
@@ -110,7 +110,7 @@ export default function Challenges() {
       {/* Header & Real Summary Strip */}
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-extrabold text-white tracking-tight mb-1.5">
+          <h1 className="font-sans text-3xl font-extrabold text-white tracking-tight mb-1.5">
             Coding Challenges
           </h1>
           <p className="text-sm text-zinc-400">
@@ -118,8 +118,8 @@ export default function Challenges() {
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#0B0C10] border border-white/[0.08] shrink-0">
-          <CheckCircle2 size={15} className="text-amber-400" />
+        <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#0d0d10] border border-white/[0.08] shrink-0">
+          <CheckCircle2 size={15} className="text-[#ff6b1a]" />
           <span className="text-xs font-mono text-zinc-300">
             Solved: <strong className="text-white">{solvedCount}</strong> / {challenges.length}
           </span>
@@ -127,7 +127,7 @@ export default function Challenges() {
       </section>
 
       {/* Filter & Search Toolbar */}
-      <section className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section className="bg-[#0d0d10] border border-white/[0.08] rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         {/* Search Input */}
         <div className="relative flex-1 min-w-[220px]">
           <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
@@ -136,7 +136,7 @@ export default function Challenges() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by title or tag..."
-            className="w-full bg-black/50 border border-white/10 focus:border-amber-500/50 outline-none rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder:text-zinc-500"
+            className="w-full bg-black/50 border border-white/10 focus:border-[#ff6b1a]/50 outline-none rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder:text-zinc-500"
           />
         </div>
 
@@ -149,7 +149,7 @@ export default function Challenges() {
                 onClick={() => setDifficultyFilter(diff)}
                 className={`px-3 py-1 rounded-lg text-xs font-medium capitalize transition-all cursor-pointer ${
                   difficultyFilter === diff
-                    ? 'bg-amber-500 text-black font-semibold'
+                    ? 'bg-[#ff6b1a] text-white font-semibold'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -181,7 +181,7 @@ export default function Challenges() {
             <select
               value={topicFilter}
               onChange={(e) => setTopicFilter(e.target.value)}
-              className="bg-black/40 border border-white/[0.08] focus:border-amber-500/40 outline-none rounded-xl pl-8 pr-4 py-2 text-xs text-zinc-200 cursor-pointer"
+              className="bg-black/40 border border-white/[0.08] focus:border-[#ff6b1a]/45 outline-none rounded-xl pl-8 pr-4 py-2 text-xs text-zinc-200 cursor-pointer"
               aria-label="Filter by topic"
             >
               <option value="all">All Topics</option>
@@ -196,7 +196,7 @@ export default function Challenges() {
       </section>
 
       {/* Problem Table / List */}
-      <section className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl overflow-hidden">
+      <section className="bg-[#0d0d10] border border-white/[0.08] rounded-2xl overflow-hidden">
         {loading ? (
           <div className="py-16 text-center text-xs font-mono text-zinc-500">
             Loading challenges...
@@ -226,7 +226,7 @@ export default function Challenges() {
                 setStatusFilter('all');
                 setTopicFilter('all');
               }}
-              className="px-3.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-xs font-medium text-zinc-200 hover:border-amber-500/40 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-xs font-medium text-zinc-200 hover:border-[#ff6b1a]/45 cursor-pointer"
             >
               Reset Filters
             </button>
@@ -297,7 +297,7 @@ export default function Challenges() {
                       </td>
 
                       <td className="py-4 px-4">
-                        <span className="font-mono text-xs font-semibold text-amber-400">
+                        <span className="font-mono text-xs font-semibold text-[#ff6b1a]">
                           {problem.points ? `+${problem.points} XP` : '—'}
                         </span>
                       </td>
@@ -308,7 +308,7 @@ export default function Challenges() {
                             onClick={() =>
                               navigate(`/arena?mode=solo&problemId=${encodeURIComponent(id)}`)
                             }
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 text-black text-xs font-bold hover:brightness-110 transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#ff7a29] to-[#ff5500] text-white text-xs font-bold hover:brightness-110 transition-all cursor-pointer"
                           >
                             <Code2 size={13} />
                             <span>Solve Solo</span>
@@ -318,9 +318,9 @@ export default function Challenges() {
                             onClick={() =>
                               navigate(`/arena?mode=1v1&problemId=${encodeURIComponent(id)}`)
                             }
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 hover:border-amber-500/40 hover:text-white text-xs font-semibold transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 hover:border-[#ff6b1a]/45 hover:text-white text-xs font-semibold transition-all cursor-pointer"
                           >
-                            <Swords size={13} className="text-amber-400" />
+                            <Swords size={13} className="text-[#ff6b1a]" />
                             <span>1v1 Duel</span>
                           </button>
                         </div>

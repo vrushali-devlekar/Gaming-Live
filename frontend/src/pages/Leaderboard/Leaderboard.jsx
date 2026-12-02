@@ -61,7 +61,7 @@ export default function Leaderboard() {
 
   const getRankBadgeStyle = (rank) => {
     if (rank === 1) {
-      return 'bg-amber-500/20 text-amber-300 border-amber-400/50 shadow-[0_0_12px_rgba(245,158,11,0.25)]';
+      return 'bg-[#ff6b1a]/20 text-[#ff8533] border-[#ff6b1a]/55 shadow-[0_0_12px_rgba(255,107,26,0.25)]';
     }
     if (rank === 2) {
       return 'bg-zinc-300/15 text-zinc-200 border-zinc-300/40';
@@ -85,7 +85,7 @@ export default function Leaderboard() {
       {/* Header & Filter Controls */}
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-extrabold text-white tracking-tight mb-1.5">
+          <h1 className="font-sans text-3xl font-extrabold text-white tracking-tight mb-1.5">
             Global Leaderboard
           </h1>
           <p className="text-sm text-zinc-400">
@@ -95,7 +95,7 @@ export default function Leaderboard() {
 
         <div className="flex flex-wrap items-center gap-3">
           {/* Timeframe Tabs */}
-          <div className="inline-flex items-center bg-[#0B0C10] border border-white/[0.08] rounded-xl p-1 gap-1">
+          <div className="inline-flex items-center bg-[#0d0d10] border border-white/[0.08] rounded-xl p-1 gap-1">
             {[
               { id: 'all', label: 'All Time' },
               { id: 'weekly', label: 'Weekly' }
@@ -105,7 +105,7 @@ export default function Leaderboard() {
                 onClick={() => setTimeframe(tab.id)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                   timeframe === tab.id
-                    ? 'bg-amber-500 text-black font-semibold'
+                    ? 'bg-[#ff6b1a] text-white font-semibold'
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
@@ -122,16 +122,16 @@ export default function Leaderboard() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Find developer..."
-              className="w-full bg-[#0B0C10] border border-white/[0.08] focus:border-amber-500/50 outline-none rounded-xl pl-9 pr-3.5 py-2 text-xs text-white placeholder:text-zinc-500"
+              className="w-full bg-[#0d0d10] border border-white/[0.08] focus:border-[#ff6b1a]/50 outline-none rounded-xl pl-9 pr-3.5 py-2 text-xs text-white placeholder:text-zinc-500"
             />
           </div>
         </div>
       </section>
 
       {/* Your Current Standing Summary Strip */}
-      <section className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
+      <section className="bg-[#0d0d10] border border-white/[0.08] rounded-2xl p-5">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-amber-400 font-semibold">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-[#ff6b1a] font-semibold">
             Your Current Standing
           </span>
           {user?.username && (
@@ -149,7 +149,7 @@ export default function Leaderboard() {
               <span className="text-[11px] font-mono text-zinc-500 uppercase block mb-1">
                 Global Rank
               </span>
-              <span className="font-display text-xl font-extrabold text-white tabular-nums">
+              <span className="font-sans text-xl font-extrabold text-white tabular-nums">
                 {currentUserEntry ? `#${currentUserEntry.rank}` : 'Unranked'}
               </span>
             </div>
@@ -158,7 +158,7 @@ export default function Leaderboard() {
               <span className="text-[11px] font-mono text-zinc-500 uppercase block mb-1">
                 Total XP
               </span>
-              <span className="font-display text-xl font-extrabold text-amber-400 tabular-nums">
+              <span className="font-sans text-xl font-extrabold text-[#ff6b1a] tabular-nums">
                 {userXp.toLocaleString()} XP
               </span>
             </div>
@@ -167,7 +167,7 @@ export default function Leaderboard() {
               <span className="text-[11px] font-mono text-zinc-500 uppercase block mb-1">
                 Challenges Solved
               </span>
-              <span className="font-display text-xl font-extrabold text-white tabular-nums">
+              <span className="font-sans text-xl font-extrabold text-white tabular-nums">
                 {userSolves}
               </span>
             </div>
@@ -176,7 +176,7 @@ export default function Leaderboard() {
               <span className="text-[11px] font-mono text-zinc-500 uppercase block mb-1">
                 1v1 Win Rate
               </span>
-              <span className="font-display text-xl font-extrabold text-white tabular-nums">
+              <span className="font-sans text-xl font-extrabold text-white tabular-nums">
                 {userWinRate}%
               </span>
             </div>
@@ -185,7 +185,7 @@ export default function Leaderboard() {
       </section>
 
       {/* Main Rankings Table */}
-      <section className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl overflow-hidden">
+      <section className="bg-[#0d0d10] border border-white/[0.08] rounded-2xl overflow-hidden">
         {loading ? (
           <div className="p-6 flex flex-col gap-3">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -229,7 +229,7 @@ export default function Leaderboard() {
                       key={entry.userId}
                       className={`transition-colors ${
                         isMe
-                          ? 'bg-amber-500/[0.05] outline outline-1 -outline-offset-1 outline-amber-500/35'
+                          ? 'bg-[#ff6b1a]/[0.06] outline outline-1 -outline-offset-1 outline-[#ff6b1a]/40'
                           : 'hover:bg-white/[0.02]'
                       }`}
                     >
@@ -256,7 +256,7 @@ export default function Leaderboard() {
                                 {entry.username}
                               </span>
                               {isMe && (
-                                <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">
+                                <span className="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#ff6b1a]/20 text-[#ff6b1a]">
                                   YOU
                                 </span>
                               )}
@@ -291,7 +291,7 @@ export default function Leaderboard() {
                       </td>
 
                       <td className="py-4 px-5 text-right">
-                        <span className="font-mono text-sm font-bold text-[#F59E0B] tabular-nums">
+                        <span className="font-mono text-sm font-bold text-[#ff6b1a] tabular-nums">
                           {entry.xp.toLocaleString()} XP
                         </span>
                       </td>

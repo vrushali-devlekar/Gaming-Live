@@ -60,6 +60,14 @@ export default function AppRoutes() {
               </ProtectedRoute>
             } 
           />
+          <Route 
+            path="/arena/:roomId" 
+            element={
+              <ProtectedRoute>
+                <Arena />
+              </ProtectedRoute>
+            } 
+          />
 
           {/* Protected Inventory & Locker Room */}
           <Route 

@@ -16,6 +16,30 @@ const activeRooms = new Map();
 // Live online developers in lobby
 const onlineDevelopers = new Map();
 
+const formatRoomSummary = (room) => ({
+  roomId: room.roomId,
+  code: room.code || room.roomId,
+  name: room.name || room.problem?.title || `Room ${room.roomId}`,
+  challengeTitle: room.problem?.title || room.challengeTitle || 'Coding Duel',
+  difficulty: room.problem?.difficulty || room.difficulty || 'Medium',
+  language: room.language || 'Any',
+  hostUsername: room.hostUsername || room.players?.[0]?.username || 'Host',
+  isPrivate: Boolean(room.isPrivate),
+  playerCount: room.players ? room.players.length : 0,
+  maxPlayers: room.maxPlayers || 2,
+  createdAt: room.createdAt || new Date().toISOString()
+});
+
+const getPublicRooms = () => {
+  const list = [];
+  activeRooms.forEach((room) => {
+    if (!room.isPrivate) {
+      list.push(formatRoomSummary(room));
+    }
+  });
+  return list;
+};
+
 function initBattleSocket(io) {
   const battleNamespace = io.of('/battle');
 
@@ -39,6 +63,58 @@ function initBattleSocket(io) {
         avatar: userData.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${userData.username}`
       });
       broadcastOnlineDevelopers();
+    });
+
+    socket.on('rooms:get', () => {
+      socket.emit('rooms:list', { rooms: getPublicRooms() });
+    });
+
+    socket.on('rooms:create', (data) => {
+      try {
+        const roomId = data.roomId || `CB-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+        const hostUsername = data.hostUsername || 'Host';
+        const roomState = {
+          roomId,
+          code: roomId,
+          name: data.name?.trim() || `${data.challengeTitle || 'Coding'} Room`,
+          mode: '1v1',
+          problem: {
+            id: data.problemId,
+            title: data.challengeTitle || 'Coding Duel',
+            difficulty: data.difficulty || 'Medium',
+            testCases: []
+          },
+          challengeTitle: data.challengeTitle || 'Coding Duel',
+          difficulty: data.difficulty || 'Medium',
+          language: data.language || 'Any',
+          hostUsername,
+          isPrivate: Boolean(data.isPrivate),
+          maxPlayers: 2,
+          createdAt: new Date().toISOString(),
+          players: [
+            {
+              socketId: socket.id,
+              userId: data.hostUserId,
+              username: hostUsername,
+              hp: 100,
+              progress: 0,
+              testsPassed: 0,
+              totalTests: 3,
+              isFinished: false
+            }
+          ],
+          combatLogs: []
+        };
+
+        activeRooms.set(roomId, roomState);
+        const summary = formatRoomSummary(roomState);
+        socket.emit('rooms:created_ack', { room: summary });
+        if (!roomState.isPrivate) {
+          battleNamespace.emit('room:created', { room: summary });
+        }
+      } catch (err) {
+        console.error('Error in rooms:create:', err);
+      }
     });
 
     socket.on('disconnect', () => {
@@ -154,6 +230,9 @@ function initBattleSocket(io) {
               userId: guestUser?.userId,
               ...guestProfile
             });
+          }
+          if (!room.isPrivate) {
+            battleNamespace.emit('room:updated', { room: formatRoomSummary(room) });
           }
         }
 
@@ -329,11 +408,75 @@ function initBattleSocket(io) {
       });
     });
 
+    socket.on('rooms:get', () => {
+      socket.emit('rooms:list', { rooms: getPublicRooms() });
+    });
+
+    socket.on('rooms:create', (data) => {
+      try {
+        const roomId = data.roomId || `CB-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+        const hostUsername = data.hostUsername || 'Host';
+        const roomState = {
+          roomId,
+          code: roomId,
+          name: data.name?.trim() || `${data.challengeTitle || 'Coding'} Room`,
+          mode: '1v1',
+          problem: {
+            id: data.problemId,
+            title: data.challengeTitle || 'Coding Duel',
+            difficulty: data.difficulty || 'Medium',
+            testCases: []
+          },
+          challengeTitle: data.challengeTitle || 'Coding Duel',
+          difficulty: data.difficulty || 'Medium',
+          language: data.language || 'Any',
+          hostUsername,
+          isPrivate: Boolean(data.isPrivate),
+          maxPlayers: 2,
+          createdAt: new Date().toISOString(),
+          players: [
+            {
+              socketId: socket.id,
+              userId: data.hostUserId,
+              username: hostUsername,
+              hp: 100,
+              progress: 0,
+              testsPassed: 0,
+              totalTests: 3,
+              isFinished: false
+            }
+          ],
+          combatLogs: []
+        };
+
+        activeRooms.set(roomId, roomState);
+        const summary = formatRoomSummary(roomState);
+        socket.emit('rooms:created_ack', { room: summary });
+        if (!roomState.isPrivate) {
+          battleNamespace.emit('room:created', { room: summary });
+        }
+      } catch (err) {
+        console.error('Error in rooms:create:', err);
+      }
+    });
+
     socket.on('disconnect', () => {
       console.log(`🔌 Battle Socket client disconnected: ${socket.id}`);
       Object.keys(matchQueues).forEach((mode) => {
         matchQueues[mode] = matchQueues[mode].filter((p) => p.socketId !== socket.id);
       });
+      if (currentRoomId && activeRooms.has(currentRoomId)) {
+        const room = activeRooms.get(currentRoomId);
+        room.players = room.players.filter((p) => p.socketId !== socket.id);
+        if (room.players.length === 0) {
+          activeRooms.delete(currentRoomId);
+          if (!room.isPrivate) {
+            battleNamespace.emit('room:closed', { roomId: currentRoomId });
+          }
+        } else if (!room.isPrivate) {
+          battleNamespace.emit('room:updated', { room: formatRoomSummary(room) });
+        }
+      }
     });
   });
 }
@@ -367,3 +510,4 @@ function handleMatchCompletion(io, roomId, winnerPlayer, isVictory) {
 }
 
 module.exports = initBattleSocket;
+module.exports.getPublicRooms = getPublicRooms;

@@ -148,25 +148,25 @@ export default function Dashboard() {
     const d = (diff || '').toLowerCase();
     if (d === 'easy') return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/25';
     if (d === 'hard') return 'bg-rose-500/10 text-rose-400 border-rose-500/25';
-    return 'bg-amber-500/10 text-amber-400 border-amber-500/25';
+    return 'bg-[#ff6b1a]/10 text-[#ff6b1a] border-[#ff6b1a]/30';
   };
 
   return (
-    <div className="flex-1 bg-[#050507] text-zinc-100 flex flex-col">
+    <div className="flex-1 bg-[#040406] text-zinc-100 flex flex-col">
       <main className="w-full max-w-6xl mx-auto px-6 py-8 flex flex-col gap-6">
         {/* ================= ZONE 1: PRIMARY ACTION HERO CARD ================= */}
-        <section className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-6 md:p-8 relative overflow-hidden">
+        <section className="bg-[#0d0d10] border border-white/[0.08] rounded-2xl p-6 md:p-8 relative overflow-hidden">
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(ellipse 60% 70% at 85% 20%, rgba(245, 158, 11, 0.12), transparent 70%)'
+                'radial-gradient(ellipse 60% 70% at 85% 20%, rgba(255, 107, 26, 0.12), transparent 70%)'
             }}
           />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="max-w-xl">
-              <h1 className="font-display text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2">
+              <h1 className="font-sans text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-2">
                 Coding Arena
               </h1>
               <p className="text-sm text-zinc-400 leading-relaxed">
@@ -177,7 +177,7 @@ export default function Dashboard() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
               <button
                 onClick={handleQuickMatch}
-                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-all cursor-pointer bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-lg shadow-amber-500/20 hover:brightness-110"
+                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl font-bold text-xs tracking-wider uppercase transition-all cursor-pointer bg-gradient-to-r from-[#ff7a29] to-[#ff5500] text-white shadow-lg shadow-[#ff5500]/25 hover:brightness-110"
               >
                 <Swords size={16} className="shrink-0" />
                 <span>Quick 1v1 Match</span>
@@ -189,9 +189,9 @@ export default function Dashboard() {
                   setJoinCode('');
                   setIsRoomModalOpen(true);
                 }}
-                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl font-semibold text-xs tracking-wider uppercase transition-all cursor-pointer bg-white/[0.04] border border-white/10 text-zinc-100 hover:border-amber-500/40 hover:bg-white/[0.07]"
+                className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl font-semibold text-xs tracking-wider uppercase transition-all cursor-pointer bg-white/[0.04] border border-white/10 text-zinc-100 hover:border-[#ff6b1a]/45 hover:bg-white/[0.07]"
               >
-                <DoorOpen size={16} className="text-amber-400 shrink-0" />
+                <DoorOpen size={16} className="text-[#ff6b1a] shrink-0" />
                 <span>Create / Join Room</span>
               </button>
             </div>
@@ -201,10 +201,10 @@ export default function Dashboard() {
         {/* ================= ZONE 2: 2-COLUMN WORKSPACE ================= */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* LEFT (7 cols): Select a Challenge */}
-          <div className="lg:col-span-7 bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
+          <div className="lg:col-span-7 bg-[#0d0d10] border border-white/[0.08] rounded-2xl p-5">
             <div className="flex items-center justify-between gap-2 mb-4">
               <div className="flex items-center gap-2">
-                <Code2 size={17} className="text-amber-400 shrink-0" />
+                <Code2 size={17} className="text-[#ff6b1a] shrink-0" />
                 <h2 className="text-sm font-semibold text-white tracking-wide uppercase">
                   Select a Challenge
                 </h2>
@@ -232,7 +232,7 @@ export default function Dashboard() {
                 {challenges.map((problem) => (
                   <div
                     key={problem._id || problem.id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-amber-500/35 transition-colors"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] hover:border-[#ff6b1a]/40 transition-colors"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2.5 flex-wrap mb-1">
@@ -267,7 +267,7 @@ export default function Dashboard() {
 
                     <button
                       onClick={() => navigate(`/arena?problemId=${problem._id || problem.id}`)}
-                      className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black text-xs font-semibold transition-all cursor-pointer"
+                      className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#ff6b1a]/15 border border-[#ff6b1a]/35 text-[#ff6b1a] hover:bg-[#ff6b1a] hover:text-white text-xs font-semibold transition-all cursor-pointer"
                     >
                       <span>Start</span>
                       <ArrowRight size={13} />
@@ -281,10 +281,10 @@ export default function Dashboard() {
           {/* RIGHT (5 cols): Online Developers & Your Recent Matches */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {/* Online Developers */}
-            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
+            <div className="bg-[#0d0d10] border border-white/[0.08] rounded-2xl p-5">
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
-                  <Users size={17} className="text-amber-400 shrink-0" />
+                  <Users size={17} className="text-[#ff6b1a] shrink-0" />
                   <h2 className="text-sm font-semibold text-white tracking-wide uppercase">
                     Online Developers
                   </h2>
@@ -321,7 +321,7 @@ export default function Dashboard() {
                         onClick={() =>
                           navigate(`/arena?target=${encodeURIComponent(dev.username)}`)
                         }
-                        className="shrink-0 px-2.5 py-1 text-[11px] font-semibold rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black transition-all cursor-pointer"
+                        className="shrink-0 px-2.5 py-1 text-[11px] font-semibold rounded-md bg-[#ff6b1a]/15 border border-[#ff6b1a]/35 text-[#ff6b1a] hover:bg-[#ff6b1a] hover:text-white transition-all cursor-pointer"
                       >
                         Challenge
                       </button>
@@ -332,10 +332,10 @@ export default function Dashboard() {
             </div>
 
             {/* Your Recent Matches */}
-            <div className="bg-[#0B0C10] border border-white/[0.08] rounded-2xl p-5">
+            <div className="bg-[#0d0d10] border border-white/[0.08] rounded-2xl p-5">
               <div className="flex items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
-                  <History size={17} className="text-amber-400 shrink-0" />
+                  <History size={17} className="text-[#ff6b1a] shrink-0" />
                   <h2 className="text-sm font-semibold text-white tracking-wide uppercase">
                     Your Recent Matches
                   </h2>
@@ -406,7 +406,7 @@ export default function Dashboard() {
           onClick={() => setIsRoomModalOpen(false)}
         >
           <div
-            className="w-full max-w-md bg-[#0B0C10] border border-white/10 rounded-2xl p-6 shadow-2xl"
+            className="w-full max-w-md bg-[#0d0d10] border border-white/10 rounded-2xl p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-5">
@@ -429,7 +429,7 @@ export default function Dashboard() {
               {!createdRoomCode ? (
                 <button
                   onClick={handleCreateRoomCode}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-black font-bold text-xs uppercase tracking-wider cursor-pointer hover:brightness-110 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-[#ff7a29] to-[#ff5500] text-white font-bold text-xs uppercase tracking-wider cursor-pointer hover:brightness-110 transition-all"
                 >
                   <Plus size={15} />
                   <span>Create Private Room</span>
@@ -447,7 +447,7 @@ export default function Dashboard() {
                       onClick={handleCopyInviteLink}
                       className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white cursor-pointer"
                     >
-                      {isCopied ? <Check size={14} className="text-amber-400" /> : <Copy size={14} />}
+                      {isCopied ? <Check size={14} className="text-[#ff6b1a]" /> : <Copy size={14} />}
                       <span>{isCopied ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
@@ -456,7 +456,7 @@ export default function Dashboard() {
                       setIsRoomModalOpen(false);
                       navigate(`/arena?roomId=${createdRoomCode}`);
                     }}
-                    className="w-full py-2.5 rounded-xl bg-amber-500 text-black font-bold text-xs uppercase tracking-wider cursor-pointer hover:brightness-110"
+                    className="w-full py-2.5 rounded-xl bg-[#ff6b1a] text-white font-bold text-xs uppercase tracking-wider cursor-pointer hover:brightness-110"
                   >
                     Enter Room ({createdRoomCode})
                   </button>
@@ -475,11 +475,11 @@ export default function Dashboard() {
                   placeholder="e.g. CB-8X92A"
                   value={joinCode}
                   onChange={(e) => setJoinCode(e.target.value)}
-                  className="flex-1 bg-black/50 border border-white/10 focus:border-amber-500/50 outline-none rounded-lg px-3 py-2 text-xs font-mono text-white"
+                  className="flex-1 bg-black/50 border border-white/10 focus:border-[#ff6b1a]/50 outline-none rounded-lg px-3 py-2 text-xs font-mono text-white"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-white/[0.06] border border-white/15 hover:border-amber-500/40 text-xs font-semibold text-white cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-white/[0.06] border border-white/15 hover:border-[#ff6b1a]/45 text-xs font-semibold text-white cursor-pointer"
                 >
                   Join
                 </button>

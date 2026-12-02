@@ -7,7 +7,7 @@ export default function AppLayout() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#050507] text-zinc-100 flex flex-col">
+    <div className="min-h-screen bg-[#040406] text-[#f4f4f5] font-sans flex flex-col">
       <CommandHeader onOpenSettings={() => setIsSettingsOpen(true)} />
       <div className="flex-1 flex flex-col">
         <Outlet />

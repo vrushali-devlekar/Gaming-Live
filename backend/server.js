@@ -57,6 +57,12 @@ app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/problems', problemRoutes);
 app.use('/api/inventory', inventoryRoutes);
 
+// GET /api/rooms - Live active public coding rooms
+app.get('/api/rooms', (req, res) => {
+  const rooms = initBattleSocket.getPublicRooms ? initBattleSocket.getPublicRooms() : [];
+  res.json({ success: true, rooms });
+});
+
 // Base route for health check
 app.get('/', (req, res) => {
   res.json({
